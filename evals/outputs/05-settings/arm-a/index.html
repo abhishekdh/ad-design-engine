@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account settings · Ledgerline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to settings</a>
+<div class="app">
+  <aside class="rail" aria-label="Workspace">
+    <div class="ws">
+      <span class="ws-mark" aria-hidden="true">NH</span>
+      <div><strong>Northhold Studio</strong><small>Business plan · 14 seats</small></div>
+    </div>
+    <nav class="rail-nav" aria-label="Primary">
+      <a href="#">Inbox <span class="count">6</span></a>
+      <a href="#">My issues</a>
+      <a href="#">Projects</a>
+      <a href="#">Cycles</a>
+      <a href="#">Roadmap</a>
+    </nav>
+    <p class="rail-label">Settings</p>
+    <nav class="rail-nav" aria-label="Settings sections">
+      <a href="#profile" aria-current="true">Profile</a>
+      <a href="#notifications">Notifications</a>
+      <a href="#security">Security</a>
+      <a href="#danger">Danger zone</a>
+    </nav>
+  </aside>
+
+  <main id="main">
+    <header class="page-head">
+      <p class="crumb">Settings / Account</p>
+      <h1>Account settings</h1>
+      <p class="lede">Changes to your profile apply across every workspace you belong to. Workspace-level controls are marked.</p>
+    </header>
+
+    <form id="settings" novalidate>
+    <!-- PROFILE -->
+    <section id="profile" class="block" aria-labelledby="h-profile">
+      <div class="block-head">
+        <h2 id="h-profile">Profile</h2>
+        <p>How teammates see you on issues, comments and mentions.</p>
+      </div>
+      <div class="block-body">
+        <div class="avatar-row">
+          <span class="avatar" aria-hidden="true">MO</span>
+          <div>
+            <button type="button" class="btn">Upload photo</button>
+            <button type="button" class="btn ghost">Remove</button>
+            <p class="hint">PNG or JPG, at least 256 × 256 px.</p>
+          </div>
+        </div>
+        <div class="grid2">
+          <label class="field"><span>Full name</span>
+            <input name="name" value="Mira Okafor" autocomplete="name" required></label>
+          <label class="field"><span>Display name</span>
+            <input name="handle" value="mira" autocomplete="nickname">
+            <small class="hint">Used for @mentions: <code>@mira</code></small></label>
+          <label class="field"><span>Email</span>
+            <input name="email" type="email" value="mira@northhold.studio" autocomplete="email" required>
+            <small class="hint ok">Verified 12 Mar 2026</small></label>
+          <label class="field"><span>Job title</span>
+            <input name="title" value="Delivery lead"></label>
+          <label class="field"><span>Time zone</span>
+            <select name="tz">
+              <option>Europe/Lisbon (UTC+0)</option>
+              <option selected>Europe/Berlin (UTC+1)</option>
+              <option>America/New_York (UTC−5)</option>
+              <option>Asia/Kolkata (UTC+5:30)</option>
+            </select>
+            <small class="hint">Due dates and cycle boundaries use this zone.</small></label>
+          <label class="field"><span>Week starts on</span>
+            <select name="week"><option selected>Monday</option><option>Sunday</option></select></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section id="notifications" class="block" aria-labelledby="h-notif">
+      <div class="block-head">
+        <h2 id="h-notif">Notifications</h2>
+        <p>Pick a channel per event. In-app is always on for direct mentions.</p>
+      </div>
+      <div class="block-body">
+        <table class="matrix">
+          <caption class="sr">Notification channels per event</caption>
+          <thead><tr><th scope="col">Event</th><th scope="col">Email</th><th scope="col">Push</th><th scope="col">Slack</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Assigned to an issue<small>Including reassignment from others</small></th>
+              <td><input type="checkbox" aria-label="Assigned, email" checked></td><td><input type="checkbox" aria-label="Assigned, push" checked></td><td><input type="checkbox" aria-label="Assigned, Slack"></td></tr>
+            <tr><th scope="row">Mentioned in a comment</th>
+              <td><input type="checkbox" aria-label="Mentioned, email" checked></td><td><input type="checkbox" aria-label="Mentioned, push" checked></td><td><input type="checkbox" aria-label="Mentioned, Slack" checked></td></tr>
+            <tr><th scope="row">Status change on issues I follow</th>
+              <td><input type="checkbox" aria-label="Status change, email"></td><td><input type="checkbox" aria-label="Status change, push"></td><td><input type="checkbox" aria-label="Status change, Slack" checked></td></tr>
+            <tr><th scope="row">Due date within 24 hours</th>
+              <td><input type="checkbox" aria-label="Due soon, email" checked></td><td><input type="checkbox" aria-label="Due soon, push" checked></td><td><input type="checkbox" aria-label="Due soon, Slack"></td></tr>
+            <tr><th scope="row">Cycle starts or closes<small>Northhold Studio only</small></th>
+              <td><input type="checkbox" aria-label="Cycle, email"></td><td><input type="checkbox" aria-label="Cycle, push"></td><td><input type="checkbox" aria-label="Cycle, Slack" checked></td></tr>
+          </tbody>
+        </table>
+        <div class="grid2 mt">
+          <fieldset class="field">
+            <legend>Email digest</legend>
+            <label class="radio"><input type="radio" name="digest" value="off"> Off</label>
+            <label class="radio"><input type="radio" name="digest" value="daily" checked> Daily at 08:30</label>
+            <label class="radio"><input type="radio" name="digest" value="weekly"> Weekly on Monday</label>
+          </fieldset>
+          <div class="field">
+            <span class="label">Quiet hours</span>
+            <label class="switch"><input type="checkbox" role="switch" name="quiet" checked> Pause push from <b>19:00</b> to <b>08:00</b></label>
+            <small class="hint">Urgent-priority issues still come through.</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECURITY -->
+    <section id="security" class="block" aria-labelledby="h-sec">
+      <div class="block-head">
+        <h2 id="h-sec">Security</h2>
+        <p>Last password change: 4 months ago.</p>
+      </div>
+      <div class="block-body">
+        <h3>Password</h3>
+        <div class="grid2">
+          <label class="field"><span>Current password</span>
+            <input type="password" name="pw-current" autocomplete="current-password"></label>
+          <span></span>
+          <label class="field"><span>New password</span>
+            <input type="password" name="pw-new" id="pw-new" autocomplete="new-password" aria-describedby="pw-meter-text">
+            <span class="meter" aria-hidden="true"><i id="pw-bar"></i></span>
+            <small class="hint" id="pw-meter-text">At least 12 characters. A passphrase works well.</small></label>
+          <label class="field"><span>Confirm new password</span>
+            <input type="password" name="pw-confirm" id="pw-confirm" autocomplete="new-password" aria-describedby="pw-match">
+            <small class="hint" id="pw-match" aria-live="polite"></small></label>
+        </div>
+        <p><button type="button" class="btn" id="pw-save">Update password</button></p>
+
+        <hr>
+        <h3>Two-factor authentication <span class="pill on">On</span></h3>
+        <ul class="rows">
+          <li>
+            <div><strong>Authenticator app</strong><small>1Password · added 2 Feb 2026</small></div>
+            <button type="button" class="btn ghost">Replace</button>
+          </li>
+          <li>
+            <div><strong>Security key</strong><small>None registered. Keys like YubiKey are the strongest option.</small></div>
+            <button type="button" class="btn">Add key</button>
+          </li>
+          <li>
+            <div><strong>Recovery codes</strong><small>7 of 10 unused · generated 2 Feb 2026</small></div>
+            <button type="button" class="btn ghost">View codes</button>
+          </li>
+        </ul>
+
+        <hr>
+        <h3>Signed-in sessions</h3>
+        <ul class="rows">
+          <li><div><strong>MacBook Pro · Firefox 133 <span class="pill">This device</span></strong><small class="mono">Berlin, DE · 91.64.12.xx · active now</small></div></li>
+          <li><div><strong>iPhone 15 · Ledgerline app</strong><small class="mono">Berlin, DE · 2 hours ago</small></div><button type="button" class="btn ghost">Sign out</button></li>
+          <li><div><strong>Windows · Chrome 131</strong><small class="mono">Porto, PT · 9 days ago</small></div><button type="button" class="btn ghost">Sign out</button></li>
+        </ul>
+        <p><button type="button" class="btn ghost">Sign out of all other sessions</button></p>
+      </div>
+    </section>
+
+    <!-- DANGER -->
+    <section id="danger" class="block danger" aria-labelledby="h-danger">
+      <div class="block-head">
+        <h2 id="h-danger">Danger zone</h2>
+        <p>Workspace-level. Only owners see this section.</p>
+      </div>
+      <div class="block-body">
+        <ul class="rows">
+          <li>
+            <div><strong>Transfer ownership</strong><small>Hand Northhold Studio to another admin. You stay a member.</small></div>
+            <button type="button" class="btn">Transfer</button>
+          </li>
+          <li>
+            <div><strong>Delete workspace</strong><small>Permanently removes 38 projects, 1,214 issues and all attachments for 14 members. Billing stops at the end of the cycle.</small></div>
+            <button type="button" class="btn destroy" id="del-open">Delete workspace</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+    </form>
+
+    <div class="savebar" id="savebar" hidden>
+      <span>You have unsaved profile or notification changes.</span>
+      <button type="button" class="btn ghost" id="discard">Discard</button>
+      <button type="submit" form="settings" class="btn primary">Save changes</button>
+    </div>
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  </main>
+</div>
+
+<dialog id="del-dialog" aria-labelledby="del-title">
+  <form method="dialog">
+    <h2 id="del-title">Delete Northhold Studio?</h2>
+    <p>This can't be undone. Export first if you need the data: <a href="#">download a full export</a>.</p>
+    <label class="field"><span>Type <code>northhold-studio</code> to confirm</span>
+      <input id="del-input" autocomplete="off" spellcheck="false"></label>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn ghost">Cancel</button>
+      <button value="delete" class="btn destroy" id="del-confirm" disabled>Delete workspace</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const form = document.getElementById('settings'), bar = document.getElementById('savebar'), toast = document.getElementById('toast');
+const say = m => { toast.textContent = m; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2600); };
+const isPw = el => el.name && el.name.startsWith('pw-');
+form.addEventListener('input', e => { if (!isPw(e.target)) bar.hidden = false; });
+form.addEventListener('submit', e => { e.preventDefault(); bar.hidden = true; say('Settings saved'); });
+document.getElementById('discard').onclick = () => { form.reset(); bar.hidden = true; };
+
+const pw = document.getElementById('pw-new'), pc = document.getElementById('pw-confirm'), pbar = document.getElementById('pw-bar'), ptxt = document.getElementById('pw-meter-text'), pm = document.getElementById('pw-match');
+function strength(v) { let s = 0; if (v.length >= 12) s++; if (v.length >= 16) s++; if (/[A-Z]/.test(v) && /[a-z]/.test(v)) s++; if (/\d|[^\w]/.test(v)) s++; return s; }
+pw.addEventListener('input', () => {
+  const s = strength(pw.value), labels = ['Too short', 'Weak', 'Fair', 'Good', 'Strong'];
+  pbar.style.inlineSize = (pw.value ? Math.max(1, s) * 25 : 0) + '%';
+  pbar.dataset.s = s;
+  ptxt.textContent = pw.value ? labels[s] + (pw.value.length < 12 ? `: ${12 - pw.value.length} more characters needed` : '') : 'At least 12 characters. A passphrase works well.';
+});
+pc.addEventListener('input', () => { pm.textContent = pc.value ? (pc.value === pw.value ? 'Passwords match' : 'Does not match yet') : ''; });
+document.getElementById('pw-save').onclick = () => {
+  if (strength(pw.value) < 2 || pw.value.length < 12) return say('New password needs at least 12 characters');
+  if (pw.value !== pc.value) return say('Passwords do not match');
+  ['pw-current', 'pw-new', 'pw-confirm'].forEach(n => form.elements[n].value = '');
+  pbar.style.inlineSize = '0'; pm.textContent = ''; say('Password updated. Other sessions were signed out.');
+};
+
+const dlg = document.getElementById('del-dialog'), di = document.getElementById('del-input'), dc = document.getElementById('del-confirm');
+document.getElementById('del-open').onclick = () => { di.value = ''; dc.disabled = true; dlg.showModal(); };
+di.addEventListener('input', () => dc.disabled = di.value.trim() !== 'northhold-studio');
+dlg.addEventListener('close', () => { if (dlg.returnValue === 'delete') say('Deletion scheduled. Owners have 72 hours to cancel by email.'); });
+
+const links = [...document.querySelectorAll('.rail-nav a[href^="#"]')];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('.block').forEach(b => io.observe(b));
+</script>
+</body>
+</html>

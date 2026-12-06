@@ -1,7 +1,9 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 import { isUrl } from './static.js';
+import { CLS_INIT, motionInventory, focusableCount, focusInfo } from './probes.js';
 
 async function launch() {
   let chromium;
@@ -22,20 +24,35 @@ export async function canRender() {
   return !!browser;
 }
 
+function axeSource() {
+  try { return createRequire(import.meta.url)('axe-core').source; } catch { return null; }
+}
+
 // Load, scroll through once so reveal-on-scroll content appears, then fast-forward finite animations.
-async function open(browser, url, width, height) {
-  const ctx = await browser.newContext({ viewport: { width, height }, colorScheme: 'light' });
+// Runtime failures (console errors, uncaught exceptions, failed or 4xx/5xx requests) are collected on the way.
+async function open(browser, url, width, height, { colorScheme = 'light', reducedMotion = 'no-preference', settle = true } = {}) {
+  const ctx = await browser.newContext({ viewport: { width, height }, colorScheme, reducedMotion });
   const page = await ctx.newPage();
+  const runtime = [];
+  page.on('console', m => { if (m.type() === 'error') runtime.push({ kind: 'console', text: m.text().slice(0, 200) }); });
+  page.on('pageerror', e => runtime.push({ kind: 'exception', text: String(e.message).slice(0, 200) }));
+  page.on('requestfailed', r => !(r.url().startsWith('file:') && !url.startsWith('file:')) && runtime.push({ kind: 'request', text: `${r.url().slice(0, 160)} (${r.failure()?.errorText ?? 'failed'})` }));
+  page.on('response', r => { if (r.status() >= 400) runtime.push({ kind: 'request', text: `${r.url().slice(0, 160)} (HTTP ${r.status()})` }); });
+  // A remote page must not read local files through the browser.
+  if (!url.startsWith('file:')) await page.route(u => u.protocol === 'file:', route => route.abort());
+  await page.addInitScript(CLS_INIT);
   await page.goto(url, { waitUntil: 'load', timeout: 30000 });
-  await page.evaluate(async () => {
+  if (settle) await page.evaluate(async () => {
     await document.fonts?.ready;
     const wait = ms => new Promise(r => setTimeout(r, ms));
-    for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight * 0.8) { scrollTo(0, y); await wait(50); }
+    // Capped so an infinite-scroll page cannot hold the run open.
+    for (let y = 0, n = 0; y < document.documentElement.scrollHeight && n < 60; y += innerHeight * 0.8, n++) { scrollTo(0, y); await wait(50); }
     scrollTo(0, 0);
     await wait(300);
     for (const a of document.getAnimations()) { try { if (a.effect?.getComputedTiming().endTime !== Infinity) a.finish(); } catch {} }
     await wait(100);
   });
+  page.runtime = runtime;
   return page;
 }
 
@@ -170,40 +187,129 @@ async function emptiness([b64, rects]) {
   return { fraction: near / (d.length / 4), color: `rgb(${c.map(Math.round).join(', ')})` };
 }
 
-export async function renderChecks(target, { shots, mode = 'marketing' } = {}) {
+// Does the page offer a dark scheme at all? Only then is a dark pass meaningful.
+const offersDark = page => page.evaluate(() => {
+  const meta = document.querySelector('meta[name="color-scheme"]')?.content ?? '';
+  if (/dark/.test(meta) || /dark/.test(getComputedStyle(document.documentElement).colorScheme)) return true;
+  for (const sheet of document.styleSheets) {
+    try { for (const r of sheet.cssRules) if (/prefers-color-scheme:\s*dark/.test(r.conditionText ?? r.media?.mediaText ?? '')) return true; } catch {}
+  }
+  return false;
+});
+
+async function keyboardGate(page, max = 60) {
+  const total = await page.evaluate(focusableCount);
+  const seen = new Map();
+  let noRing = [], offScreen = [];
+  for (let i = 0; i < Math.min(max, total + 2); i++) {
+    await page.keyboard.press('Tab');
+    let f = await page.evaluate(focusInfo);
+    if (!f) continue;
+    // Smooth scrolling takes a moment to bring the element into view.
+    if (!f.onScreen) { await page.waitForTimeout(700); f = await page.evaluate(focusInfo); }
+    if (seen.has(f.key)) break;
+    seen.set(f.key, f);
+    if (!f.ring) noRing.push(f.sel);
+    if (!f.onScreen) offScreen.push(f.sel);
+  }
+  const findings = [
+    ...noRing.slice(0, 5).map(sel => ({ id: 'focus-not-visible', location: sel, note: 'focused by Tab with no outline or box-shadow drawn' })),
+    ...offScreen.slice(0, 3).map(sel => ({ id: 'focus-off-screen', location: sel, note: 'focus moved to an element outside the viewport and the page did not scroll to it' })),
+  ];
+  return { status: noRing.length ? 'fail' : 'pass', reached: seen.size, focusable: total, findings };
+}
+
+async function axeGate(page) {
+  const src = axeSource();
+  if (!src) return { status: 'not-run', reason: 'axe-core is not installed (npm install in tools/slop-score)', findings: [] };
+  await page.addScriptTag({ content: src });
+  const res = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }, resultTypes: ['violations'] }));
+  const findings = res.violations.map(v => ({ id: v.id, impact: v.impact, count: v.nodes.length, location: v.nodes.slice(0, 3).map(n => n.target.join(' ')).join(', '), note: v.help, help: v.helpUrl }));
+  const blocking = findings.filter(f => f.impact === 'critical' || f.impact === 'serious');
+  return { status: blocking.length ? 'fail' : 'pass', engine: `axe-core ${res.testEngine.version}`, coverage: 'automated rules only; manual WCAG review still required', findings };
+}
+
+// Freeze every time-based animation at fixed points and screenshot the first screen, so motion is judged from frames.
+async function motionFrames(page, shots) {
+  const points = [0, 0.33, 0.66, 1];
+  const files = [];
+  for (const p of points) {
+    await page.evaluate(f => { for (const a of document.getAnimations()) { const d = a.effect?.getComputedTiming().duration; if (typeof d === 'number' && a.timeline?.constructor.name === 'DocumentTimeline') { a.pause(); a.currentTime = d * f; } } }, p);
+    const file = join(shots, `motion-${String(Math.round(p * 100)).padStart(3, '0')}.png`);
+    await page.screenshot({ path: file });
+    files.push(file);
+  }
+  return files;
+}
+
+export async function renderChecks(target, { shots, mode = 'marketing', widths = [1440, 320], dark = 'auto', a11y = true, keyboard = true, motion = false } = {}) {
   const { browser, reason } = await launch();
-  if (!browser) return { rendered: { yes: false, reason }, hits: [] };
-  const hits = [];
+  if (!browser) return { rendered: { yes: false, reason }, hits: [], gates: {} };
+  const hits = [], gates = {}, evidence = {};
   try {
     const url = isUrl(target) ? target : pathToFileURL(resolve(target)).href;
-    const wide = await open(browser, url, 1440, 900);
-    const shot1440 = await wide.screenshot();
+    const wideW = Math.max(...widths), narrowW = Math.min(...widths);
+    if (shots) await mkdir(shots, { recursive: true });
+
+    // Primary pass at the widest viewport, light scheme.
+    const wide = await open(browser, url, wideW, 900);
+    const shotWide = await wide.screenshot();
+    if (shots) await writeFile(join(shots, `first-screen-${wideW}.png`), shotWide);
     const a = await wide.evaluate(audit);
     const rects = await wide.evaluate(visuals);
-    const narrow = await open(browser, url, 320, 700);
-    const b = await narrow.evaluate(audit);
-    if (shots) {
-      await mkdir(shots, { recursive: true });
-      await narrow.screenshot({ fullPage: true, path: join(shots, 'full-320.png') });
-      await writeFile(join(shots, 'first-screen-1440.png'), shot1440);
+    const runtime = [...wide.runtime];
+    evidence.cls = Math.round((await wide.evaluate(() => window.__cls ?? 0)) * 1000) / 1000;
+    evidence.animations = await wide.evaluate(motionInventory);
+    if (a11y) gates.a11y = await axeGate(wide);
+    if (keyboard) gates.keyboard = await keyboardGate(wide);
+
+    const perWidth = [[wideW, a]];
+    for (const w of widths.filter(x => x !== wideW)) {
+      const pg = await open(browser, url, w, w < 768 ? 700 : 900);
+      perWidth.push([w, await pg.evaluate(audit)]);
+      runtime.push(...pg.runtime);
+      if (shots && w === narrowW) await pg.screenshot({ fullPage: true, path: join(shots, `full-${w}.png`) });
     }
 
-    if (b.overflow.sw > b.overflow.iw) {
-      hits.push({ id: 'K10', location: 'viewport 320', note: `page scrolls sideways: scrollWidth ${b.overflow.sw} > ${b.overflow.iw}${b.overflow.wide.length ? `; widest: ${b.overflow.wide.join(', ')}` : ''}` });
+    // Dark scheme, only when the page offers one.
+    const wantDark = dark === true || (dark === 'auto' && await offersDark(wide));
+    if (wantDark) {
+      const dk = await open(browser, url, wideW, 900, { colorScheme: 'dark' });
+      const d = await dk.evaluate(audit);
+      if (shots) await dk.screenshot({ path: join(shots, `first-screen-${wideW}-dark.png`) });
+      for (const c of d.contrast) hits.push({ id: 'K5', location: `${c.sel} (dark)`, note: `contrast ${c.ratio}:1 at ${c.size}px in the dark scheme, needs ${c.need}:1` });
+      evidence.dark = 'checked';
+    } else evidence.dark = 'not offered';
+
+    // Reduced motion: anything still looping is a finding, because the user asked for it to stop.
+    const rm = await open(browser, url, wideW, 900, { reducedMotion: 'reduce', settle: false });
+    await rm.waitForTimeout(400);
+    const looping = (await rm.evaluate(motionInventory)).filter(m => m.iterations === 'infinite');
+    evidence.reducedMotion = looping.length ? `${looping.length} looping animation(s) keep running` : 'no looping animation under reduce';
+    if (looping.length) hits.push({ id: 'M2', location: looping.slice(0, 3).map(m => m.target).join(', '), note: `${looping.length} infinite animation(s) still run with prefers-reduced-motion: reduce`, count: looping.length });
+    if (motion && shots) evidence.motionFrames = await motionFrames(await open(browser, url, wideW, 900, { settle: false }), shots);
+
+    const errors = runtime.filter((r, i, all) => all.findIndex(x => x.text === r.text) === i);
+    gates.runtime = { status: errors.some(e => e.kind === 'exception') || errors.some(e => e.kind === 'request') ? 'fail' : 'pass', findings: errors.slice(0, 10).map(e => ({ id: `runtime-${e.kind}`, location: e.kind, note: e.text })) };
+
+    for (const [w, r] of perWidth) if (r.overflow.sw > r.overflow.iw) {
+      hits.push({ id: 'K10', location: `viewport ${w}`, note: `page scrolls sideways: scrollWidth ${r.overflow.sw} > ${r.overflow.iw}${r.overflow.wide.length ? `; widest: ${r.overflow.wide.join(', ')}` : ''}` });
     }
-    for (const c of a.contrast) hits.push({ id: 'K5', location: c.sel, note: `contrast ${c.ratio}:1 at ${c.size}px, needs ${c.need}:1 (${a.contrastTotal} failing elements at 1440)` });
+    for (const c of a.contrast) hits.push({ id: 'K5', location: c.sel, note: `contrast ${c.ratio}:1 at ${c.size}px, needs ${c.need}:1 (${a.contrastTotal} failing elements at ${wideW})` });
     const small = new Map();
-    for (const [vw, r] of [[1440, a], [320, b]]) for (const t of r.targets) if (!small.has(t.sel)) small.set(t.sel, `${t.w}x${t.h} at ${vw}`);
+    for (const [vw, r] of perWidth) for (const t of r.targets) if (!small.has(t.sel)) small.set(t.sel, `${t.w}x${t.h} at ${vw}`);
     for (const [sel, note] of [...small].slice(0, 5)) hits.push({ id: 'K2', location: sel, note: `target ${note}, under 24x24` });
+    const heavy = evidence.animations.filter(m => m.layoutProps.length);
+    if (heavy.length) evidence.layoutAnimations = heavy.slice(0, 5).map(m => `${m.target}: ${m.layoutProps.join(', ')}`);
 
     if (mode === 'marketing') {
       const blank = await browser.newPage();
-      const e = await blank.evaluate(emptiness, [shot1440.toString('base64'), rects]);
-      if (e.fraction >= 0.5) hits.push({ id: 'A11', location: 'first screen 1440x900', note: `${Math.round(e.fraction * 100)}% of pixels match the background ${e.color}; outside drawn visuals` });
+      const e = await blank.evaluate(emptiness, [shotWide.toString('base64'), rects]);
+      if (e.fraction >= 0.5) hits.push({ id: 'A11', location: `first screen ${wideW}x900`, note: `${Math.round(e.fraction * 100)}% of pixels match the background ${e.color}; outside drawn visuals` });
     }
-    return { rendered: { yes: true, viewports: [1440, 320], shots: shots ? resolve(shots) : null }, hits };
+    return { rendered: { yes: true, viewports: widths, shots: shots ? resolve(shots) : null }, hits, gates, evidence };
   } catch (e) {
-    return { rendered: { yes: false, reason: `render failed (${String(e.message).split('\n')[0]})` }, hits: [] };
+    return { rendered: { yes: false, reason: `render failed (${String(e.message).split('\n')[0]})` }, hits: [], gates };
   } finally {
     await browser.close();
   }

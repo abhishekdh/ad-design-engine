@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floor Ops · Reno DC2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="site">
+    <strong>Reno DC2</strong>
+    <span class="muted">Outbound · Shift B (14:00 to 22:30)</span>
+  </div>
+  <div class="clock mono" aria-label="Data as of">Data as of <time datetime="2026-12-07T17:42">Mon 7 Dec, 17:42</time> · refreshes every 60 s</div>
+</header>
+
+<main>
+  <section class="kpis" aria-label="Key figures">
+    <article class="kpi">
+      <h2>Orders waiting</h2>
+      <p class="num mono">1,284</p>
+      <dl class="split">
+        <div><dt>Not released</dt><dd class="mono">412</dd></div>
+        <div><dt>In pick</dt><dd class="mono">603</dd></div>
+        <div><dt>At pack</dt><dd class="mono">269</dd></div>
+      </dl>
+      <p class="note">+96 since 16:00. Carrier cutoff for UPS Ground at 19:30 covers 731 of these.</p>
+    </article>
+
+    <article class="kpi">
+      <h2>Pick rate, units per hour</h2>
+      <p class="num mono">2,140 <span class="target">target 2,400</span></p>
+      <svg class="spark" viewBox="0 0 240 64" preserveAspectRatio="none" role="img" aria-label="Pick rate by hour from 06:00 to 17:00, dipping at 12:00 and recovering to 2,140">
+        <line x1="0" x2="240" y1="12.8" y2="12.8" class="goal"/>
+        <polyline id="spark" fill="none"/>
+      </svg>
+      <div class="axis mono"><span>06:00</span><span>12:00</span><span>17:00</span></div>
+      <p class="note">89% of target. 38 pickers on floor, 4 on break. Zone C replen is the drag.</p>
+    </article>
+
+    <article class="kpi alert">
+      <h2>Late shipments today</h2>
+      <p class="num mono">37</p>
+      <ul class="bars" aria-label="Late shipments by carrier">
+        <li><span>UPS Ground</span><i style="--w:57%"></i><b class="mono">21</b></li>
+        <li><span>FedEx Home</span><i style="--w:24%"></i><b class="mono">9</b></li>
+        <li><span>USPS Priority</span><i style="--w:11%"></i><b class="mono">4</b></li>
+        <li><span>OnTrac</span><i style="--w:8%"></i><b class="mono">3</b></li>
+      </ul>
+      <p class="note">Missed ship-by date. 14 are waiting on a short-picked SKU.</p>
+    </article>
+  </section>
+
+  <section class="orders" aria-labelledby="t-oldest">
+    <div class="orders-head">
+      <h2 id="t-oldest">50 oldest open orders</h2>
+      <p class="muted">Sorted by time since placed. Rows past their ship-by time are marked late.</p>
+    </div>
+    <div class="scroll" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Order</th>
+            <th scope="col">Customer</th>
+            <th scope="col">Placed</th>
+            <th scope="col" class="r">Age</th>
+            <th scope="col" class="r">Lines</th>
+            <th scope="col">Zone</th>
+            <th scope="col">Stage</th>
+            <th scope="col">Carrier</th>
+            <th scope="col">Ship by</th>
+            <th scope="col">Blocker</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+// Pick rate sparkline
+const rate = [2210, 2380, 2460, 2420, 2350, 2290, 1640, 1890, 2150, 2230, 2180, 2140];
+const lo = 1400, hi = 2600, y = v => (64 - (v - lo) / (hi - lo) * 64).toFixed(1);
+const pts = rate.map((v, i) => `${(i / (rate.length - 1) * 240).toFixed(1)},${y(v)}`);
+document.querySelector(".spark .goal").setAttribute("y1", y(2400)); document.querySelector(".spark .goal").setAttribute("y2", y(2400));
+document.getElementById('spark').setAttribute('points', pts.join(' '));
+
+// Deterministic sample data for the order table
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+const customers = ['Halvorsen Outdoor', 'Bramble & Pine', 'Kettle Creek Supply', 'Northgate Pharmacy', 'Ostrava Home', 'Pacific Tack Co.', 'Larkspur Kids', 'Summit Cycle Works', 'Mesa Pet Goods', 'Ironwood Tools', 'Cardona Bakeware', 'Juniper Studio', 'Tidewater Marine', 'Fennel Grocers', 'Redline Auto Parts'];
+const carriers = ['UPS Ground', 'UPS Ground', 'FedEx Home', 'USPS Priority', 'OnTrac', 'LTL Freight'];
+const stages = ['Not released', 'Not released', 'In pick', 'In pick', 'At pack', 'Staged'];
+const blockers = ['Short pick: SKU 44-1907', 'Awaiting replen, C-14', 'Address hold', 'Credit hold', 'Hazmat label', 'Wave not built', 'Oversize, needs LTL'];
+const now = new Date('2026-12-07T17:42:00');
+const rows = [];
+let age = 74 * 60; // minutes, oldest first
+for (let i = 0; i < 50; i++) {
+  const placed = new Date(now - age * 60000);
+  const shipBy = new Date(placed.getTime() + (24 + Math.floor(rnd() * 3) * 24) * 3600000);
+  shipBy.setHours(19, 30, 0, 0);
+  rows.push({
+    id: 'SO-' + (581204 + i * 37 + Math.floor(rnd() * 30)),
+    cust: pick(customers), placed, age, lines: 1 + Math.floor(rnd() * 14),
+    zone: pick(['A', 'B', 'C', 'C', 'D', 'Mezz']), stage: pick(stages), carrier: pick(carriers),
+    shipBy, blocker: rnd() < 0.55 ? pick(blockers) : ''
+  });
+  age -= 20 + Math.floor(rnd() * 70);
+}
+const fmtAge = m => m >= 1440 ? `${Math.floor(m / 1440)}d ${Math.floor(m % 1440 / 60)}h` : `${Math.floor(m / 60)}h ${m % 60}m`;
+const fmtDate = d => d.toLocaleString('en-US', { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+document.getElementById('rows').innerHTML = rows.map(r => {
+  const late = r.shipBy < now;
+  return `<tr${late ? ' class="late"' : ''}>
+    <td class="mono">${r.id}</td><td>${r.cust}</td>
+    <td class="mono">${fmtDate(r.placed)}</td>
+    <td class="r mono">${fmtAge(r.age)}</td>
+    <td class="r mono">${r.lines}</td><td>${r.zone}</td><td>${r.stage}</td><td>${r.carrier}</td>
+    <td class="mono">${fmtDate(r.shipBy)}${late ? ' <span class="tag">Late</span>' : ''}</td>
+    <td>${r.blocker || '<span class="muted">None</span>'}</td></tr>`;
+}).join('');
+</script>
+</body>
+</html>

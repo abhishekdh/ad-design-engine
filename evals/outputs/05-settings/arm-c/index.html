@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account settings · Northwind Civil · Ridgeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to settings</a>
+<div class="app">
+  <aside class="rail" aria-label="Workspace">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+        <path d="M2 22 9 12l4 5 5-9 8 14"/><path d="M5 26h18" opacity=".55"/>
+      </svg>
+      Ridgeline
+    </div>
+    <button class="workspace" type="button" aria-haspopup="menu">
+      <span class="ws-mark" aria-hidden="true">N</span>
+      <span>Northwind Civil<small>Owner · Business plan</small></span>
+    </button>
+    <nav class="nav-group" aria-label="Work">
+      <a href="#">Projects <span class="count">14</span></a>
+      <a href="#">My tasks <span class="count">23</span></a>
+      <a href="#">Timeline</a>
+      <a href="#">Reports</a>
+    </nav>
+    <nav class="nav-group settings-nav" aria-label="Settings">
+      <span class="nav-label">Settings</span>
+      <a href="#profile" aria-current="page">Account</a>
+      <a href="#">Workspace</a>
+      <a href="#">Members <span class="count">9</span></a>
+      <a href="#">Billing</a>
+      <a href="#">Integrations</a>
+    </nav>
+    <div class="rail-foot">
+      <span class="avatar sm" aria-hidden="true">PR</span>
+      <span>Priya Raman<small>priya@northwindcivil.com</small></span>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div class="page">
+      <p class="crumbs"><a href="#">Northwind Civil</a> / <a href="#">Settings</a> / Account</p>
+      <header class="page-head">
+        <div>
+          <h1>Account settings</h1>
+          <p>Changes here apply to you, except the danger zone, which applies to the whole workspace.</p>
+        </div>
+        <nav class="jump" aria-label="On this page">
+          <a href="#profile">Profile</a>
+          <a href="#notifications">Notifications</a>
+          <a href="#security">Security</a>
+          <a href="#danger" class="danger-link">Delete workspace</a>
+        </nav>
+      </header>
+
+      <!-- PROFILE -->
+      <section class="section" id="profile" aria-labelledby="h-profile">
+        <div class="split">
+          <div>
+            <h2 id="h-profile">Profile</h2>
+            <p class="lede">How you appear on task cards, comments, and the weekly timeline export.</p>
+          </div>
+          <form id="profile-form" novalidate>
+            <div class="avatar-row">
+              <span class="avatar" aria-hidden="true">PR</span>
+              <div class="btns">
+                <button class="btn small" type="button">Upload photo</button>
+                <button class="btn small" type="button" disabled>Remove</button>
+                <p class="help" style="flex-basis:100%">JPG or PNG, at least 256 by 256 px.</p>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="name">Full name</label>
+                <input id="name" name="name" type="text" autocomplete="name" value="Priya Raman">
+                <p class="err" id="name-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="handle">Mention handle</label>
+                <div class="prefixed"><span aria-hidden="true">@</span><input id="handle" type="text" autocomplete="username" value="priya.raman" aria-describedby="handle-help"></div>
+                <p class="help" id="handle-help">Teammates type this to mention you.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" autocomplete="email" value="priya@northwindcivil.com" aria-describedby="email-help email-err">
+              <p class="help" id="email-help">We send a confirmation link before the change takes effect.</p>
+              <p class="err" id="email-err" aria-live="polite"></p>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label for="role">Job title <span class="opt">(optional)</span></label>
+                <input id="role" type="text" autocomplete="organization-title" value="Project lead, Bridges">
+              </div>
+              <div class="field">
+                <label for="tz">Time zone</label>
+                <select id="tz" aria-describedby="tz-help">
+                  <option>Europe/London (GMT+0)</option>
+                  <option selected>Europe/Berlin (GMT+1)</option>
+                  <option>Asia/Kolkata (GMT+5:30)</option>
+                  <option>America/Chicago (GMT-6)</option>
+                </select>
+                <p class="help" id="tz-help">Due dates and the 08:00 digest use this zone.</p>
+              </div>
+            </div>
+            <div class="savebar" id="savebar" hidden role="region" aria-label="Unsaved profile changes">
+              <p>You have unsaved profile changes.</p>
+              <div class="btns">
+                <button class="btn" type="reset">Discard</button>
+                <button class="btn primary" type="submit" id="save">Save profile</button>
+              </div>
+            </div>
+            <p class="toast" id="saved" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="section" id="notifications" aria-labelledby="h-notif">
+        <div class="split">
+          <div>
+            <h2 id="h-notif">Notifications</h2>
+            <p class="lede">Pick a channel per event. Slack messages go to the #northwind-pm workspace you connected on 2 Sep.</p>
+          </div>
+          <div>
+            <div class="matrix-wrap">
+              <table class="matrix">
+                <caption class="visually-hidden">Notification channels by event</caption>
+                <thead><tr><th scope="col">Event</th><th scope="col">Email</th><th scope="col">Push</th><th scope="col">Slack</th></tr></thead>
+                <tbody>
+                  <tr class="group"><th colspan="4" scope="colgroup">Tasks</th></tr>
+                  <tr><th scope="row">Assigned to me<small>Someone gives you a task or adds you as reviewer</small></th>
+                    <td><label class="cb"><input type="checkbox" checked aria-label="Assigned to me by email"></label></td>
+                    <td><label class="cb"><input type="checkbox" checked aria-label="Assigned to me by push"></label></td>
+                    <td><label class="cb"><input type="checkbox" aria-label="Assigned to me in Slack"></label></td></tr>
+                  <tr><th scope="row">Mentioned in a comment</th>
+                    <td><label class="cb"><input type="checkbox" aria-label="Mentions by email"></label></td>
+                    <td><label class="cb"><input type="checkbox" checked aria-label="Mentions by push"></label></td>
+                    <td><label class="cb"><input type="checkbox" checked aria-label="Mentions in Slack"></label></td></tr>
+                  <tr><th scope="row">Due tomorrow<small>Sent at 08:00 in your time zone</small></th>
+                    <td><label class="cb"><input type="checkbox" checked aria-label="Due tomorrow by email"></label></td>
+                    <td><label class="cb"><input type="checkbox" aria-label="Due tomorrow by push"></label></td>
+                    <td><label class="cb"><input type="checkbox" aria-label="Due tomorrow in Slack"></label></td></tr>
+                  <tr><th scope="row">Overdue</th>
+                    <td><label class="cb"><input type="checkbox" checked aria-label="Overdue by email"></label></td>
+                    <td><label class="cb"><input type="checkbox" checked aria-label="Overdue by push"></label></td>
+                    <td><label class="cb"><input type="checkbox" checked aria-label="Overdue in Slack"></label></td></tr>
+                  <tr><th scope="row">Status change on tasks I follow</th>
+                    <td><label class="cb"><input type="checkbox" aria-label="Status changes by email"></label></td>
+                    <td><label class="cb"><input type="checkbox" aria-label="Status changes by push"></label></td>
+                    <td><label class="cb"><input type="checkbox" checked aria-label="Status changes in Slack"></label></td></tr>
+                  <tr class="group"><th colspan="4" scope="colgroup">Workspace</th></tr>
+                  <tr><th scope="row">Someone joins Northwind Civil</th>
+                    <td><label class="cb"><input type="checkbox" checked aria-label="New members by email"></label></td>
+                    <td><label class="cb"><input type="checkbox" aria-label="New members by push"></label></td>
+                    <td><label class="cb"><input type="checkbox" aria-label="New members in Slack"></label></td></tr>
+                  <tr><th scope="row">Monday digest<small>Milestones due this week across all 14 projects</small></th>
+                    <td><label class="cb"><input type="checkbox" checked aria-label="Monday digest by email"></label></td>
+                    <td><label class="cb"><input type="checkbox" aria-label="Monday digest by push"></label></td>
+                    <td><label class="cb"><input type="checkbox" aria-label="Monday digest in Slack"></label></td></tr>
+                  <tr><th scope="row">Invoices and payment failures<small>Billing goes to email only</small></th>
+                    <td><label class="cb"><input type="checkbox" checked disabled aria-label="Billing by email, always on"></label></td>
+                    <td><label class="cb"><input type="checkbox" disabled aria-label="Billing by push, not available"></label></td>
+                    <td><label class="cb"><input type="checkbox" disabled aria-label="Billing in Slack, not available"></label></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="help" style="margin-top:var(--s-3)">Changes save as you tick. <span id="notif-status" aria-live="polite"></span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECURITY -->
+      <section class="section" id="security" aria-labelledby="h-sec">
+        <div class="split">
+          <div>
+            <h2 id="h-sec">Security</h2>
+            <p class="lede">Northwind Civil requires two-factor sign-in for every owner and admin.</p>
+          </div>
+          <div>
+            <div class="sub" style="padding-top:0">
+              <h3>Password</h3>
+              <p class="help" style="margin-bottom:var(--s-4)">Last changed 11 Aug 2026.</p>
+              <form id="pw-form" novalidate>
+                <input type="text" autocomplete="username" value="priya@northwindcivil.com" hidden>
+                <div class="field">
+                  <label for="pw-current">Current password</label>
+                  <input id="pw-current" type="password" autocomplete="current-password" aria-describedby="pw-current-err">
+                  <p class="err" id="pw-current-err" aria-live="polite"></p>
+                </div>
+                <div class="row-2">
+                  <div class="field">
+                    <label for="pw-new">New password</label>
+                    <input id="pw-new" type="password" autocomplete="new-password" aria-describedby="pw-new-help pw-new-err">
+                    <p class="help" id="pw-new-help">At least 12 characters. A short sentence works well.</p>
+                    <p class="err" id="pw-new-err" aria-live="polite"></p>
+                  </div>
+                  <div class="field">
+                    <label for="pw-confirm">Repeat new password</label>
+                    <input id="pw-confirm" type="password" autocomplete="new-password" aria-describedby="pw-confirm-err">
+                    <p class="err" id="pw-confirm-err" aria-live="polite"></p>
+                  </div>
+                </div>
+                <div class="btns">
+                  <button class="btn primary" type="submit" id="pw-save">Update password</button>
+                  <a href="#">Forgot your current password?</a>
+                </div>
+                <p class="toast" id="pw-done" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="sub">
+              <h3>Two-factor sign-in</h3>
+              <p class="help" style="margin-bottom:var(--s-4)">Required by your workspace. You can switch methods but not turn it off.</p>
+              <div class="factor">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
+                <div>
+                  <span class="status on">Enabled</span>
+                  <div><b>Authenticator app</b></div>
+                  <p>1Password on iPhone 15, added 14 Mar 2026</p>
+                </div>
+                <div class="btns"><button class="btn small" type="button">Switch app</button></div>
+              </div>
+              <div class="factor">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 11V8a4 4 0 0 1 8 0v3"/><rect x="5" y="11" width="14" height="10" rx="2"/></svg>
+                <div>
+                  <div><b>Recovery codes</b></div>
+                  <p><span class="mono">6 of 10</span> unused. Generate new ones if fewer than 3 are left.</p>
+                </div>
+                <div class="btns"><button class="btn small" type="button">View codes</button><button class="btn small" type="button">Regenerate</button></div>
+              </div>
+            </div>
+
+            <div class="sub">
+              <h3>Signed-in devices</h3>
+              <p class="help" style="margin-bottom:var(--s-3)">Sign out anything you do not recognise, then change your password.</p>
+              <div class="table-wrap">
+                <table class="sessions">
+                  <thead><tr><th scope="col">Device</th><th scope="col" class="loc">Location</th><th scope="col">Last active</th><th scope="col"><span class="visually-hidden">Action</span></th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="dev">Chrome on macOS</span><br><span class="mono help">84.191.22.140</span></td><td class="loc">Berlin, DE</td><td><span class="tag">This device</span></td><td></td></tr>
+                    <tr><td><span class="dev">Ridgeline for iOS</span><br><span class="mono help">84.191.22.140</span></td><td class="loc">Berlin, DE</td><td>2 hours ago</td><td><button class="btn small revoke" type="button">Sign out</button></td></tr>
+                    <tr><td><span class="dev">Firefox on Windows</span><br><span class="mono help">193.17.48.9</span></td><td class="loc">Hamburg, DE</td><td>3 Dec 2026</td><td><button class="btn small revoke" type="button">Sign out</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="help" id="session-status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DANGER -->
+      <section class="danger-zone" id="danger" aria-labelledby="h-danger">
+        <div class="split">
+          <div>
+            <h2 id="h-danger">Delete workspace</h2>
+            <p class="lede">Only the owner can do this. Every member loses access the moment you confirm.</p>
+          </div>
+          <form id="delete-form" novalidate>
+            <p class="label" style="margin-bottom:var(--s-2)">What goes with Northwind Civil</p>
+            <div class="ledger">
+              <div><b>14</b><span>projects</span></div>
+              <div><b>1,286</b><span>tasks</span></div>
+              <div><b>9</b><span>members</span></div>
+              <div><b>3.4 GB</b><span>drawings and files</span></div>
+            </div>
+            <ul>
+              <li>The workspace is held for 30 days. You can restore it until <b>6 Jan 2027</b>, then it is erased.</li>
+              <li>Your Business plan stops renewing today. No refund for the current month.</li>
+              <li>Want to keep the drawings? <a href="#">Export all projects</a> first.</li>
+            </ul>
+            <div class="field">
+              <label for="confirm-slug">Type <span class="mono">northwind-civil</span> to confirm</label>
+              <input id="confirm-slug" type="text" autocomplete="off" spellcheck="false" aria-describedby="slug-err">
+              <p class="err" id="slug-err" aria-live="polite"></p>
+            </div>
+            <div class="btns">
+              <button class="btn danger" type="submit" id="delete-btn">Delete Northwind Civil</button>
+              <button class="btn" type="button">Transfer ownership instead</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+function setErr(input, el, msg) {
+  el.textContent = msg;
+  msg ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid');
+  return !msg;
+}
+async function busy(btn, label, ms) {
+  const text = btn.textContent;
+  btn.setAttribute('aria-busy', 'true'); btn.disabled = true; btn.textContent = label;
+  await wait(ms);
+  btn.removeAttribute('aria-busy'); btn.disabled = false; btn.textContent = text;
+}
+
+// Profile: save bar only when dirty
+const pf = $('#profile-form');
+pf.addEventListener('input', () => { $('#savebar').hidden = false; $('#saved').textContent = ''; });
+pf.addEventListener('reset', () => { $('#savebar').hidden = true; });
+const checkEmail = () => setErr($('#email'), $('#email-err'),
+  /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#email').value.trim()) ? '' : 'Enter an email like name@company.com');
+const checkName = () => setErr($('#name'), $('#name-err'), $('#name').value.trim() ? '' : 'Your name appears on every task card, so it cannot be empty');
+$('#email').addEventListener('blur', checkEmail);
+$('#name').addEventListener('blur', checkName);
+pf.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const ok = [checkName(), checkEmail()];
+  if (ok.includes(false)) { pf.querySelector('[aria-invalid]').focus(); return; }
+  await busy($('#save'), 'Saving', 700);
+  $('#savebar').hidden = true;
+  $('#saved').textContent = 'Profile saved. Check your inbox if you changed your email.';
+});
+
+// Notifications: optimistic save
+document.querySelector('.matrix').addEventListener('change', (e) => {
+  const label = e.target.getAttribute('aria-label');
+  $('#notif-status').textContent = `${label}: ${e.target.checked ? 'on' : 'off'}.`;
+});
+
+// Password
+$('#pw-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const cur = $('#pw-current'), nw = $('#pw-new'), cf = $('#pw-confirm');
+  const ok = [
+    setErr(cur, $('#pw-current-err'), cur.value ? '' : 'Enter your current password'),
+    setErr(nw, $('#pw-new-err'), nw.value.length >= 12 ? '' : `Needs at least 12 characters, you have ${nw.value.length}`),
+    setErr(cf, $('#pw-confirm-err'), cf.value === nw.value && cf.value ? '' : 'Does not match the new password'),
+  ];
+  if (ok.includes(false)) { e.target.querySelector('[aria-invalid]').focus(); return; }
+  await busy($('#pw-save'), 'Updating', 800);
+  e.target.reset();
+  $('#pw-done').textContent = 'Password updated. Other devices stay signed in until you sign them out below.';
+});
+
+// Sessions: sign out with undo
+document.querySelectorAll('.revoke').forEach((b) => b.addEventListener('click', () => {
+  const row = b.closest('tr'); const name = row.querySelector('.dev').textContent;
+  row.hidden = true;
+  const s = $('#session-status');
+  s.innerHTML = `${name} signed out. <button class="btn small" type="button">Undo</button>`;
+  s.querySelector('button').onclick = () => { row.hidden = false; s.textContent = `${name} restored.`; };
+}));
+
+// Delete: button stays enabled, mismatch gets a specific error
+$('#delete-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = $('#confirm-slug');
+  const v = f.value.trim();
+  const msg = v === 'northwind-civil' ? '' : v ? `"${v}" does not match. Type northwind-civil exactly, all lowercase.` : 'Type the workspace name to confirm.';
+  if (!setErr(f, $('#slug-err'), msg)) { f.focus(); return; }
+  await busy($('#delete-btn'), 'Scheduling deletion', 900);
+  $('#slug-err').textContent = '';
+  e.target.querySelector('.btns').insertAdjacentHTML('afterend', '<p class="toast" role="status">Deletion scheduled. Members have been signed out. Restore from the link we emailed you until 6 Jan 2027.</p>');
+});
+</script>
+</body>
+</html>

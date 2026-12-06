@@ -3,3 +3,7 @@ node_modules/
 .cursor/
 MEDIUM-POST.md
 examples/
+research/
+evals/outputs/**/shots/
+evals/outputs/**/evidence/motion-*.png
+evals/outputs/**/evidence/first-screen-*-dark.png

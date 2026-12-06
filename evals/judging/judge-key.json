@@ -1,0 +1,38 @@
+{
+  "03-bakery/pair-1": {
+    "X": "arm-a",
+    "Y": "arm-b"
+  },
+  "03-bakery/pair-2": {
+    "X": "arm-c",
+    "Y": "arm-a"
+  },
+  "03-bakery/pair-3": {
+    "X": "arm-b",
+    "Y": "arm-c"
+  },
+  "04-ops-dashboard/pair-1": {
+    "X": "arm-c",
+    "Y": "arm-b"
+  },
+  "04-ops-dashboard/pair-2": {
+    "X": "arm-a",
+    "Y": "arm-b"
+  },
+  "04-ops-dashboard/pair-3": {
+    "X": "arm-a",
+    "Y": "arm-c"
+  },
+  "05-settings/pair-1": {
+    "X": "arm-a",
+    "Y": "arm-c"
+  },
+  "05-settings/pair-2": {
+    "X": "arm-a",
+    "Y": "arm-b"
+  },
+  "05-settings/pair-3": {
+    "X": "arm-b",
+    "Y": "arm-c"
+  }
+}

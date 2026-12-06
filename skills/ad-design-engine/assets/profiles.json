@@ -1,0 +1,787 @@
+{
+ "version": "1.3.0",
+ "schema": "assets/knowledge.schema.json",
+ "records": [
+  {
+   "id": "expressive-marketing",
+   "kind": "profile",
+   "context": {
+    "surfaces": [
+     "landing page",
+     "launch",
+     "campaign",
+     "portfolio"
+    ],
+    "audiences": [
+     "prospects",
+     "press"
+    ],
+    "signals": [
+     "launch",
+     "landing",
+     "campaign",
+     "brand site",
+     "make it memorable"
+    ]
+   },
+   "applies": [
+    "the page must persuade or be remembered"
+   ],
+   "excludes": [
+    "the visitor is already a logged-in user",
+    "regulated trust-first audience"
+   ],
+   "recommend": {
+    "mode": "MARKETING",
+    "dials": {
+     "variance": 8,
+     "motion": 6,
+     "density": 4
+    },
+    "do": [
+     "one bold moment visible in the first 1440x900 screen",
+     "material from the subject itself: product, process, place",
+     "copy that names its proof"
+    ],
+    "avoid": [
+     "three equal feature cards",
+     "fade-and-slide-up on every section",
+     "trust strip as the second section"
+    ],
+    "signatureNotes": {
+     "L1": "severity applies in full"
+    }
+   },
+   "rationale": "Marketing pages win by being remembered; the defaults are what makes them forgettable.",
+   "confidence": "high",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "first-screen one-sentence check",
+    "A10, A11, A8 from the screenshot",
+    "excellence identity >= 4"
+   ],
+   "provenance": "marketing-mode.md, anti-slop.md A block"
+  },
+  {
+   "id": "saas-product",
+   "kind": "profile",
+   "context": {
+    "surfaces": [
+     "app screen",
+     "settings",
+     "onboarding",
+     "flow"
+    ],
+    "audiences": [
+     "daily users"
+    ],
+    "signals": [
+     "app",
+     "settings",
+     "workspace",
+     "account",
+     "onboarding"
+    ]
+   },
+   "applies": [
+    "a signed-in user performs a task"
+   ],
+   "excludes": [
+    "the screen is the public marketing site"
+   ],
+   "recommend": {
+    "mode": "PRODUCT",
+    "dials": {
+     "variance": 4,
+     "motion": 3,
+     "density": 6
+    },
+    "do": [
+     "full state set on every control",
+     "one primary action per view",
+     "inline validation in the user language"
+    ],
+    "avoid": [
+     "marketing hero inside the app",
+     "decorative motion",
+     "placeholder-only labels"
+    ],
+    "signatureNotes": {
+     "L1": "equal cards are legitimate for parallel settings or KPIs"
+    }
+   },
+   "rationale": "Product UI is judged by how fast a task is finished and how rarely the user is surprised.",
+   "confidence": "high",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "job check",
+    "keyboard gate",
+    "every state rendered"
+   ],
+   "provenance": "product-mode.md"
+  },
+  {
+   "id": "enterprise-dashboard",
+   "kind": "profile",
+   "context": {
+    "surfaces": [
+     "dashboard",
+     "operations",
+     "admin"
+    ],
+    "audiences": [
+     "operators",
+     "analysts"
+    ],
+    "signals": [
+     "dashboard",
+     "KPI",
+     "operations",
+     "monitor",
+     "queue"
+    ]
+   },
+   "applies": [
+    "figures are read and acted on repeatedly"
+   ],
+   "excludes": [
+    "the dashboard is a one-off marketing demo"
+   ],
+   "recommend": {
+    "mode": "PRODUCT",
+    "dials": {
+     "variance": 4,
+     "motion": 2,
+     "density": 7
+    },
+    "do": [
+     "the number that needs action is the loudest thing",
+     "tabular numerals and right-aligned figures",
+     "thresholds shown, not only values"
+    ],
+    "avoid": [
+     "sparkline decoration without axes",
+     "color as the only state signal",
+     "gradient KPI cards"
+    ],
+    "signatureNotes": {
+     "L1": "a KPI row of equal tiles is legitimate"
+    }
+   },
+   "rationale": "Operators scan for exceptions; the design ranks exceptions above totals.",
+   "confidence": "high",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "contrast of status colors in both schemes",
+    "table readable at 1024",
+    "exception visible without scrolling"
+   ],
+   "provenance": "product-mode.md tables and density"
+  },
+  {
+   "id": "data-heavy",
+   "kind": "profile",
+   "context": {
+    "surfaces": [
+     "data table",
+     "report",
+     "analytics"
+    ],
+    "audiences": [
+     "analysts"
+    ],
+    "signals": [
+     "table",
+     "rows",
+     "report",
+     "analytics",
+     "export"
+    ]
+   },
+   "applies": [
+    "the content is primarily tabular or charted data"
+   ],
+   "excludes": [
+    "fewer than 20 data points"
+   ],
+   "recommend": {
+    "mode": "PRODUCT",
+    "dials": {
+     "variance": 3,
+     "motion": 2,
+     "density": 8
+    },
+    "do": [
+     "sticky headers and a frozen identifying column",
+     "sort and filter state visible",
+     "numbers aligned on the decimal"
+    ],
+    "avoid": [
+     "zebra stripes plus borders plus cards",
+     "truncation without access to the full value"
+    ],
+    "signatureNotes": {}
+   },
+   "rationale": "Density is a feature when every pixel carries data and alignment does the grouping.",
+   "confidence": "high",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "K10 at 1024 and 320",
+    "row height measured",
+    "keyboard reach of sort controls"
+   ],
+   "provenance": "product-mode.md"
+  },
+  {
+   "id": "editorial-story",
+   "kind": "profile",
+   "context": {
+    "surfaces": [
+     "article",
+     "case study",
+     "report",
+     "long read"
+    ],
+    "audiences": [
+     "readers"
+    ],
+    "signals": [
+     "story",
+     "case study",
+     "annual report",
+     "essay",
+     "longform"
+    ]
+   },
+   "applies": [
+    "the page is read top to bottom"
+   ],
+   "excludes": [
+    "the page is a tool"
+   ],
+   "recommend": {
+    "mode": "MARKETING",
+    "dials": {
+     "variance": 7,
+     "motion": 5,
+     "density": 4
+    },
+    "do": [
+     "measure 60-75ch",
+     "type carries the identity",
+     "one scroll-driven sequence that explains, not decorates"
+    ],
+    "avoid": [
+     "scroll-jacking",
+     "pull quotes every third paragraph"
+    ],
+    "signatureNotes": {
+     "L3": "alternation is expected in long reads; judge rhythm instead"
+    }
+   },
+   "rationale": "Reading is the job; motion and layout serve comprehension.",
+   "confidence": "medium",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "measure at 1440 and 390",
+    "reduced motion keeps the story intact"
+   ],
+   "provenance": "type.md, motion.md scroll-driven"
+  },
+  {
+   "id": "ecommerce",
+   "kind": "profile",
+   "context": {
+    "surfaces": [
+     "product page",
+     "catalog",
+     "checkout"
+    ],
+    "audiences": [
+     "shoppers"
+    ],
+    "signals": [
+     "shop",
+     "product",
+     "cart",
+     "checkout",
+     "order",
+     "buy",
+     "pre-order"
+    ]
+   },
+   "applies": [
+    "a visitor buys or reserves something"
+   ],
+   "excludes": [
+    "B2B procurement portals with negotiated pricing"
+   ],
+   "recommend": {
+    "mode": "MARKETING",
+    "dials": {
+     "variance": 6,
+     "motion": 4,
+     "density": 5
+    },
+    "do": [
+     "price, availability and the buy action in the first screen",
+     "real product imagery or drawn product, never stock mood",
+     "checkout fields with autocomplete"
+    ],
+    "avoid": [
+     "fake urgency timers",
+     "countdowns without a real deadline"
+    ],
+    "signatureNotes": {
+     "T5": "headline may name the product plainly"
+    }
+   },
+   "rationale": "Commerce converts on clarity of price and availability more than on mood.",
+   "confidence": "medium",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "job check: complete an order path",
+    "target sizes at 390",
+    "form errors in place"
+   ],
+   "provenance": "marketing-mode.md, product-mode.md forms"
+  },
+  {
+   "id": "mobile-first-web",
+   "kind": "profile",
+   "context": {
+    "surfaces": [
+     "web app on phones"
+    ],
+    "audiences": [
+     "phone users"
+    ],
+    "signals": [
+     "mobile",
+     "phone",
+     "on the go",
+     "PWA"
+    ]
+   },
+   "applies": [
+    "most use is on a phone"
+   ],
+   "excludes": [
+    "desktop-only tools"
+   ],
+   "recommend": {
+    "mode": "PRODUCT",
+    "dials": {
+     "variance": 5,
+     "motion": 4,
+     "density": 5
+    },
+    "do": [
+     "design 390 first, then widen",
+     "primary actions in thumb reach",
+     "44px targets for primary actions"
+    ],
+    "avoid": [
+     "hover-only affordances",
+     "dense tables without a card fallback"
+    ],
+    "signatureNotes": {
+     "M14": "any hover motion is a defect here"
+    }
+   },
+   "rationale": "A phone layout designed second is a desktop layout squeezed.",
+   "confidence": "medium",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "390 and 320 screenshots judged first",
+    "touch emulation",
+    "no K2 at 390"
+   ],
+   "provenance": "layout.md 320 section"
+  },
+  {
+   "id": "luxury-premium",
+   "kind": "profile",
+   "context": {
+    "surfaces": [
+     "brand site",
+     "product launch"
+    ],
+    "audiences": [
+     "affluent buyers"
+    ],
+    "signals": [
+     "luxury",
+     "premium",
+     "atelier",
+     "bespoke",
+     "hotel"
+    ]
+   },
+   "applies": [
+    "restraint is part of the brand"
+   ],
+   "excludes": [
+    "price-led retail"
+   ],
+   "recommend": {
+    "mode": "MARKETING",
+    "dials": {
+     "variance": 7,
+     "motion": 4,
+     "density": 3
+    },
+    "do": [
+     "restraint paid for by one exceptional material: photography, type, or craft detail",
+     "generous space with an argued reason in DESIGN.md"
+    ],
+    "avoid": [
+     "gold gradients",
+     "serif plus thin sans by default",
+     "black and gold"
+    ],
+    "signatureNotes": {
+     "A11": "empty space is legitimate only if DESIGN.md argues it",
+     "A1": "grayscale restraint still needs material"
+    }
+   },
+   "rationale": "Premium reads from material quality and precision, not from emptiness.",
+   "confidence": "medium",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "A11 decision recorded",
+    "image quality at 2x"
+   ],
+   "provenance": "aesthetics.md, anti-slop.md A block"
+  },
+  {
+   "id": "developer-tools",
+   "kind": "profile",
+   "context": {
+    "surfaces": [
+     "docs",
+     "CLI site",
+     "API product"
+    ],
+    "audiences": [
+     "engineers"
+    ],
+    "signals": [
+     "API",
+     "SDK",
+     "CLI",
+     "developer",
+     "docs",
+     "terminal"
+    ]
+   },
+   "applies": [
+    "the audience evaluates by reading code"
+   ],
+   "excludes": [
+    "the product is not technical"
+   ],
+   "recommend": {
+    "mode": "MARKETING",
+    "dials": {
+     "variance": 6,
+     "motion": 4,
+     "density": 6
+    },
+    "do": [
+     "real code that runs, in the first screen when it is the product",
+     "copyable commands with exact output",
+     "monospace only where content is code"
+    ],
+    "avoid": [
+     "fake terminal animations",
+     "monospace labels everywhere",
+     "neon on black"
+    ],
+    "signatureNotes": {
+     "A2": "monospace labels count only outside code"
+    }
+   },
+   "rationale": "Developers trust a page that shows the real interface and its real output.",
+   "confidence": "medium",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "copy button works",
+    "code contrast in both schemes"
+   ],
+   "provenance": "marketing-mode.md, type.md"
+  },
+  {
+   "id": "hybrid-product-marketing",
+   "kind": "profile",
+   "context": {
+    "surfaces": [
+     "product-led landing",
+     "pricing",
+     "signup"
+    ],
+    "audiences": [
+     "trial users"
+    ],
+    "signals": [
+     "signup",
+     "pricing",
+     "free trial",
+     "product-led"
+    ]
+   },
+   "applies": [
+    "the marketing page leads straight into the product"
+   ],
+   "excludes": [],
+   "recommend": {
+    "mode": "MARKETING",
+    "dials": {
+     "variance": 6,
+     "motion": 5,
+     "density": 5
+    },
+    "do": [
+     "the product UI itself is the hero material",
+     "pricing table with real limits",
+     "one path from claim to signup"
+    ],
+    "avoid": [
+     "abstract illustrations of the product",
+     "screenshots inside device mockups at an angle"
+    ],
+    "signatureNotes": {}
+   },
+   "rationale": "When the product is the proof, showing it beats describing it.",
+   "confidence": "medium",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "first screen contains real product UI",
+    "signup reachable by keyboard"
+   ],
+   "provenance": "marketing-mode.md imagery priority"
+  },
+  {
+   "id": "slide-deck",
+   "kind": "artifact",
+   "context": {
+    "surfaces": [
+     "presentation",
+     "executive deck"
+    ],
+    "audiences": [
+     "executives"
+    ],
+    "signals": [
+     "slides",
+     "deck",
+     "presentation",
+     "pitch"
+    ]
+   },
+   "applies": [
+    "the artifact is presented or sent as slides"
+   ],
+   "excludes": [
+    "a web page that scrolls"
+   ],
+   "recommend": {
+    "mode": "MARKETING",
+    "dials": {
+     "variance": 5,
+     "motion": 3,
+     "density": 4
+    },
+    "do": [
+     "one claim per slide as the title",
+     "numbers with their comparison",
+     "speaker notes for anything removed from the slide"
+    ],
+    "avoid": [
+     "bullet walls",
+     "stock icons per bullet",
+     "rasterized slides described as editable"
+    ],
+    "signatureNotes": {}
+   },
+   "rationale": "A slide is read in seconds; the title must carry the claim.",
+   "confidence": "medium",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "render every slide",
+    "titles alone tell the story",
+    "export format verified editable before claiming it"
+   ],
+   "provenance": "observed builds"
+  },
+  {
+   "id": "diagram",
+   "kind": "artifact",
+   "context": {
+    "surfaces": [
+     "architecture diagram",
+     "workflow"
+    ],
+    "audiences": [
+     "engineers",
+     "stakeholders"
+    ],
+    "signals": [
+     "diagram",
+     "architecture",
+     "flow",
+     "sequence"
+    ]
+   },
+   "applies": [
+    "relationships between parts are the content"
+   ],
+   "excludes": [
+    "decorative illustration"
+   ],
+   "recommend": {
+    "mode": "PRODUCT",
+    "dials": {
+     "variance": 3,
+     "motion": 1,
+     "density": 6
+    },
+    "do": [
+     "one direction of reading",
+     "labels on every edge that carries meaning",
+     "legend only when shape or color encodes something"
+    ],
+    "avoid": [
+     "every box a different color",
+     "crossing edges where reordering removes them"
+    ],
+    "signatureNotes": {}
+   },
+   "rationale": "A diagram fails when the reader has to decode it.",
+   "confidence": "medium",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "render at target size",
+    "no overlapping labels"
+   ],
+   "provenance": "observed builds"
+  },
+  {
+   "id": "data-visualization",
+   "kind": "artifact",
+   "context": {
+    "surfaces": [
+     "chart",
+     "report graphic"
+    ],
+    "audiences": [
+     "readers",
+     "analysts"
+    ],
+    "signals": [
+     "chart",
+     "graph",
+     "visualize",
+     "trend"
+    ]
+   },
+   "applies": [
+    "data is the content"
+   ],
+   "excludes": [
+    "fewer than three numbers: write them as text"
+   ],
+   "recommend": {
+    "mode": "PRODUCT",
+    "dials": {
+     "variance": 3,
+     "motion": 2,
+     "density": 6
+    },
+    "do": [
+     "the chart answers one question stated in its title",
+     "direct labels instead of legends where possible",
+     "color only for the series that matters"
+    ],
+    "avoid": [
+     "3D charts",
+     "pie charts with more than four slices",
+     "rainbow palettes"
+    ],
+    "signatureNotes": {}
+   },
+   "rationale": "A chart is an argument; its title is the claim and the marks are the evidence.",
+   "confidence": "medium",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "colors distinguishable for color-blind readers",
+    "values readable without hover"
+   ],
+   "provenance": "color.md, product-mode.md"
+  },
+  {
+   "id": "design-system-docs",
+   "kind": "artifact",
+   "context": {
+    "surfaces": [
+     "component docs",
+     "token docs"
+    ],
+    "audiences": [
+     "designers",
+     "engineers"
+    ],
+    "signals": [
+     "design system",
+     "component library",
+     "tokens",
+     "storybook"
+    ]
+   },
+   "applies": [
+    "the artifact documents reusable parts"
+   ],
+   "excludes": [],
+   "recommend": {
+    "mode": "PRODUCT",
+    "dials": {
+     "variance": 3,
+     "motion": 2,
+     "density": 6
+    },
+    "do": [
+     "every component with all states rendered",
+     "tokens shown with names and values",
+     "do and do-not pairs from real usage"
+    ],
+    "avoid": [
+     "marketing copy about the system",
+     "components only in their happy state"
+    ],
+    "signatureNotes": {}
+   },
+   "rationale": "Documentation is used to look things up; completeness of states beats presentation.",
+   "confidence": "medium",
+   "conflicts": [],
+   "alternatives": [],
+   "verify": [
+    "every state rendered",
+    "token names match the code"
+   ],
+   "provenance": "product-mode.md state set, color.md tokens"
+  }
+ ]
+}

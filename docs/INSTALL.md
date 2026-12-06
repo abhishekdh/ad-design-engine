@@ -53,11 +53,16 @@ Read only the reference files that the current phase names.
 The mechanical part of the detector runs as a CLI, with no agent involved:
 
 ```bash
-cd tools/slop-score && npm install
+cd tools/slop-score && npm install          # Playwright, plus axe-core as an optional dependency
+npx playwright install chromium             # only if no Chromium or Chrome is installed
 npx slop-score path/to/index.html --shots ./shots
+npx ad-profile path/to/project              # inspect a project before design work, no install needed
 ```
 
-See `tools/slop-score/README.md` for what it checks and what it leaves to a human.
+Exit codes: 0 pass, 1 execution failure, 2 quality failure, 3 incomplete. See
+`tools/slop-score/README.md` for what it checks and what it leaves to a human.
+
+In Claude Code, `/ad-design-engine:doctor` checks all of this for you.
 
 ## Check the install
 

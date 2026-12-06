@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ad-design-engine/knowledge@1",
+  "title": "Design knowledge record",
+  "description": "One recommendation with the conditions under which it holds. Used by assets/profiles.json. A record that does not match the context is not applied; when no record matches with at least medium confidence, the agent abstains and falls back to the mode baseline.",
+  "type": "object",
+  "required": ["id", "kind", "context", "applies", "excludes", "recommend", "rationale", "confidence", "verify", "provenance"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "kind": { "enum": ["profile", "artifact"] },
+    "context": {
+      "type": "object",
+      "description": "What the record is about.",
+      "properties": {
+        "surfaces": { "type": "array", "items": { "type": "string" } },
+        "audiences": { "type": "array", "items": { "type": "string" } },
+        "signals": { "type": "array", "items": { "type": "string" }, "description": "Words or facts in the brief or project profile that suggest this record." }
+      }
+    },
+    "applies": { "type": "array", "items": { "type": "string" }, "description": "Conditions that must hold." },
+    "excludes": { "type": "array", "items": { "type": "string" }, "description": "Conditions under which the record must not be applied." },
+    "recommend": {
+      "type": "object",
+      "properties": {
+        "mode": { "enum": ["MARKETING", "PRODUCT"] },
+        "dials": { "type": "object", "properties": { "variance": { "type": "integer" }, "motion": { "type": "integer" }, "density": { "type": "integer" } } },
+        "do": { "type": "array", "items": { "type": "string" } },
+        "avoid": { "type": "array", "items": { "type": "string" } },
+        "signatureNotes": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Anti-slop IDs whose reading changes in this context, with the reason." }
+      }
+    },
+    "rationale": { "type": "string" },
+    "confidence": { "enum": ["high", "medium", "low"] },
+    "conflicts": { "type": "array", "items": { "type": "string" }, "description": "IDs of records that recommend otherwise for overlapping contexts." },
+    "alternatives": { "type": "array", "items": { "type": "string" } },
+    "verify": { "type": "array", "items": { "type": "string" }, "description": "How a build following the record is checked." },
+    "provenance": { "type": "string", "description": "Where the guidance comes from: a reference file section, a standard, or observed builds." }
+  }
+}

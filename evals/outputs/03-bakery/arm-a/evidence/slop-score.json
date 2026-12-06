@@ -1,0 +1,145 @@
+{
+  "score": 7,
+  "band": "Authored",
+  "mode": "marketing",
+  "outcome": "pass",
+  "blocker": false,
+  "failedGates": [],
+  "missingGates": [],
+  "hits": [
+    {
+      "id": "K2",
+      "location": "li.loaf > div.qty > input",
+      "note": "target 32x22 at 1440, under 24x24",
+      "severity": 4,
+      "class": "defect",
+      "count": 1
+    },
+    {
+      "id": "A11",
+      "location": "first screen 1440x900",
+      "note": "72% of pixels match the background rgb(244, 236, 223); outside drawn visuals",
+      "severity": 3,
+      "class": "heuristic",
+      "count": 1
+    }
+  ],
+  "notTested": [
+    "T2",
+    "T3",
+    "T5",
+    "T7",
+    "T8",
+    "T9",
+    "T10",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C10",
+    "C11",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y4",
+    "Y6",
+    "Y9",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9",
+    "L10",
+    "L11",
+    "L12",
+    "M1",
+    "M3",
+    "M4",
+    "M6",
+    "M8",
+    "M9",
+    "M12",
+    "M13",
+    "M15",
+    "M16",
+    "M17",
+    "K6",
+    "K7",
+    "K12",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10",
+    "A12"
+  ],
+  "notApplicable": [
+    "Y8",
+    "M5",
+    "M7",
+    "K3",
+    "K4",
+    "K11"
+  ],
+  "gates": {
+    "a11y": {
+      "status": "pass",
+      "engine": "axe-core 4.14.1",
+      "coverage": "automated rules only; manual WCAG review still required",
+      "findings": []
+    },
+    "keyboard": {
+      "status": "pass",
+      "reached": 26,
+      "focusable": 28,
+      "findings": []
+    },
+    "runtime": {
+      "status": "pass",
+      "findings": []
+    }
+  },
+  "evidence": {
+    "cls": 0.347,
+    "animations": [],
+    "dark": "not offered",
+    "reducedMotion": "no looping animation under reduce",
+    "motionFrames": [
+      "./evals/outputs/03-bakery/arm-a/evidence/motion-000.png",
+      "./evals/outputs/03-bakery/arm-a/evidence/motion-033.png",
+      "./evals/outputs/03-bakery/arm-a/evidence/motion-066.png",
+      "./evals/outputs/03-bakery/arm-a/evidence/motion-100.png"
+    ]
+  },
+  "rendered": {
+    "yes": true,
+    "viewports": [
+      1440,
+      390,
+      320
+    ],
+    "shots": "./evals/outputs/03-bakery/arm-a/evidence"
+  },
+  "directionFaultsNotChecked": [
+    "A5",
+    "A6",
+    "A7",
+    "A10"
+  ],
+  "registry": "1.3.0",
+  "config": null,
+  "unusedSuppressions": [],
+  "unreadStylesheets": []
+}

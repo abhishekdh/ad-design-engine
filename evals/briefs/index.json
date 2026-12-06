@@ -1,0 +1,10 @@
+{
+  "note": "split: dev briefs were used while writing rules; held-out briefs were not, and must not be used to tune the skill.",
+  "briefs": [
+    { "id": "01-fiber-availability", "mode": "marketing", "split": "dev" },
+    { "id": "02-freight-audit", "mode": "marketing", "split": "dev" },
+    { "id": "03-bakery", "mode": "marketing", "split": "held-out" },
+    { "id": "04-ops-dashboard", "mode": "product", "split": "held-out" },
+    { "id": "05-settings", "mode": "product", "split": "held-out" }
+  ]
+}

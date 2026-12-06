@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reno DC floor board, Shift A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#oldest">Skip to oldest open orders</a>
+
+<header class="top">
+  <div class="site">
+    <h1>Reno DC floor board</h1>
+    <p>Shift A, Tuesday 7 December, 06:00 to 14:30</p>
+  </div>
+  <p class="stamp">Updated <time datetime="2026-12-07T10:42">10:42</time>, refreshes every 60 seconds</p>
+</header>
+
+<main>
+  <section class="shift" aria-labelledby="pick-h">
+    <div class="shift-head">
+      <h2 id="pick-h">Pick rate per hour</h2>
+      <p class="now"><strong>1,184</strong> lines this hour against a target of 1,250</p>
+    </div>
+    <div class="chart" role="img" aria-label="Lines picked per hour from 06:00. 06:00 812, 07:00 1,236, 08:00 1,310, 09:00 1,288, 10:00 1,184 so far. Target 1,250 per hour.">
+      <div class="target" style="--t:1250"><span>Target 1,250</span></div>
+      <div class="bars" id="bars"></div>
+    </div>
+    <dl class="shift-totals">
+      <div><dt>Picked this shift</dt><dd>5,830 lines</dd></div>
+      <div><dt>Needed by 14:30</dt><dd>10,400 lines</dd></div>
+      <div><dt>Pace at current rate</dt><dd class="warn">10,010, short by 390</dd></div>
+      <div><dt>Pickers clocked in</dt><dd>14 of 16</dd></div>
+    </dl>
+  </section>
+
+  <section class="late" aria-labelledby="late-h">
+    <h2 id="late-h">Late shipments</h2>
+    <p class="late-count"><strong>23</strong> orders past their carrier cutoff, 9 more at risk in the next hour</p>
+    <ul class="cutoffs">
+      <li class="is-late">
+        <span class="carrier">UPS Ground</span>
+        <span class="time">Cutoff 10:00</span>
+        <span class="state">14 missed</span>
+      </li>
+      <li class="is-late">
+        <span class="carrier">FedEx Express</span>
+        <span class="time">Cutoff 10:30</span>
+        <span class="state">9 missed</span>
+      </li>
+      <li class="is-risk">
+        <span class="carrier">USPS Priority</span>
+        <span class="time">Cutoff 11:30</span>
+        <span class="state">6 not packed</span>
+      </li>
+      <li class="is-risk">
+        <span class="carrier">OnTrac</span>
+        <span class="time">Cutoff 12:00</span>
+        <span class="state">3 not packed</span>
+      </li>
+      <li>
+        <span class="carrier">UPS 2nd Day</span>
+        <span class="time">Cutoff 15:00</span>
+        <span class="state">On track</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="waiting" aria-labelledby="wait-h">
+    <div class="wait-head">
+      <h2 id="wait-h">Orders waiting</h2>
+      <p><strong>1,412</strong> open orders not yet shipped</p>
+    </div>
+    <div class="flow" role="img" aria-label="Open orders by stage: 618 not released, 402 picking, 236 packing, 98 staged at dock, 58 on stock hold.">
+      <div class="seg s-unreleased" style="--n:618"><b>618</b> Not released</div>
+      <div class="seg s-picking" style="--n:402"><b>402</b> Picking</div>
+      <div class="seg s-packing" style="--n:236"><b>236</b> Packing</div>
+      <div class="seg s-staged" style="--n:98"><b>98</b> Staged</div>
+      <div class="seg s-hold" style="--n:58"><b>58</b> Stock hold</div>
+    </div>
+    <p class="note">58 orders are held for stock. 41 of them need SKU 30-1187 (cable tray, 2 m), expected on the 13:15 inbound from Sparks.</p>
+  </section>
+
+  <section class="oldest" id="oldest" aria-labelledby="old-h" tabindex="-1">
+    <div class="old-head">
+      <h2 id="old-h">50 oldest open orders</h2>
+      <p>Sorted by time since the order was placed. Rows past carrier cutoff are marked late.</p>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="old-h">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Order</th>
+            <th scope="col">Customer</th>
+            <th scope="col" class="num">Age</th>
+            <th scope="col" class="num">Lines</th>
+            <th scope="col">Stage</th>
+            <th scope="col">Zone</th>
+            <th scope="col">Carrier</th>
+            <th scope="col">Ship by</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+  // Hourly pick bars
+  const hours = [["06:00", 812], ["07:00", 1236], ["08:00", 1310], ["09:00", 1288], ["10:00", 1184, true], ["11:00"], ["12:00"], ["13:00"], ["14:00"]];
+  const max = 1500;
+  document.getElementById("bars").innerHTML = hours.map(([h, v, live]) => `
+    <div class="bar${v ? "" : " future"}${live ? " live" : ""}${v && v < 1250 ? " under" : ""}">
+      <div class="fill" style="height:${v ? (v / max) * 100 : 0}%">${v ? `<span>${v.toLocaleString("en-US")}</span>` : ""}</div>
+      <div class="hour">${h}${live ? " so far" : ""}</div>
+    </div>`).join("");
+
+  // 50 oldest open orders, deterministic sample
+  const customers = ["Harbor Freight Supply", "Lakeside Medical", "Desert Bloom Nursery", "Truckee Outfitters", "Sierra Office Co", "Comstock Hardware", "Great Basin Labs", "Pyramid Lake Marine", "Carson Valley Feed", "Washoe Schools", "Tahoe Ski Rental", "Silver State Electric", "Northgate Pharmacy", "Ruby Mountain Gear"];
+  const stages = [["Stock hold", "hold"], ["Picking", "picking"], ["Not released", "unreleased"], ["Packing", "packing"], ["Picking", "picking"], ["Staged", "staged"]];
+  const carriers = [["UPS Ground", "10:00"], ["FedEx Express", "10:30"], ["USPS Priority", "11:30"], ["OnTrac", "12:00"], ["UPS 2nd Day", "15:00"]];
+  const zones = ["A04", "A11", "B02", "B17", "C08", "C21", "D03", "Mezz 2"];
+  let seed = 7;
+  const rnd = n => (seed = (seed * 9301 + 49297) % 233280, Math.floor(seed / 233280 * n));
+  let mins = 3 * 24 * 60 + 17 * 60 + 12;
+  const rows = [];
+  for (let i = 0; i < 50; i++) {
+    const [stage, sk] = stages[rnd(stages.length)];
+    const [carrier, cut] = carriers[rnd(carriers.length)];
+    const d = Math.floor(mins / 1440), h = Math.floor(mins % 1440 / 60), m = mins % 60;
+    const age = d ? `${d}d ${h}h` : `${h}h ${String(m).padStart(2, "0")}m`;
+    const late = cut <= "10:42";
+    rows.push(`<tr class="${late ? "row-late" : ""}">
+      <td class="ord">SO-${(418230 + i * 37 + rnd(30)).toString()}</td>
+      <td>${customers[rnd(customers.length)]}</td>
+      <td class="num">${age}</td>
+      <td class="num">${1 + rnd(24)}</td>
+      <td><span class="stage st-${sk}">${stage}</span></td>
+      <td>${zones[rnd(zones.length)]}</td>
+      <td>${carrier}</td>
+      <td>${late ? `<span class="late-tag">Late, ${cut}</span>` : `Today ${cut}`}</td>
+    </tr>`);
+    mins -= 15 + rnd(60);
+  }
+  document.getElementById("rows").innerHTML = rows.join("");
+</script>
+</body>
+</html>

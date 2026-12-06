@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intentional choices that must not be flagged</title>
+<style>
+  :root { --fs: clamp(1rem, 0.8rem + 1vw, 1.5rem); }
+  h1 { font-size: clamp(2rem, 1.2rem + 3vw, 4rem); }
+  .hero { min-height: 100vh; min-height: 100dvh; background: linear-gradient(#fafaf7, #eee8dc); }
+  .btn:focus { outline: none; }
+  .btn:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  .btn { transition: background-color 150ms ease, transform 140ms ease; }
+  @media (hover: hover) and (pointer: fine) { .card:hover { transform: translateY(-2px); } }
+  .sheet { z-index: 10; } .menu { z-index: 100; }
+  @media (prefers-reduced-motion: no-preference) { .in { animation: rise 300ms ease-out both; } }
+  @keyframes rise { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+  <h1 class="hero">Freight invoices, checked line by line</h1>
+  <p>Covers shipments from 2019–2024 and pages 4–9 of the tariff.</p>
+  <pre><code>a — b // code samples may contain dashes</code></pre>
+  <p>Quoted copy: <code>seamless</code> is a banned word in our own guide.</p>
+  <img src="x.png" width="640" height="360" alt="">
+  <button class="btn in">Upload invoice</button>
+</body>
+</html>

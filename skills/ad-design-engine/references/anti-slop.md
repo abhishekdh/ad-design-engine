@@ -234,7 +234,7 @@ anything.
 
 ```
 Slop score: 14 / 100  (Authored)
-Rendered: yes, 1280 and 320
+Rendered: yes, 1440 and 320
 Dials: declared 8/6/4, realized 8/5/4
 
 Hits:

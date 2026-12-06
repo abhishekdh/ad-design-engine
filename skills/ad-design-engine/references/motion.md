@@ -399,6 +399,59 @@ is also present; on its own it is row 3. Two or more below the declared value is
 
 ---
 
+## Choosing the technology
+
+Use the simplest tool that does the job, in this order, and record the choice and the reason in
+`DESIGN.md`:
+
+| Need | Use | Why not something heavier |
+| --- | --- | --- |
+| State feedback, hover, press, entrances | CSS transitions, `@starting-style` | No script, interruptible by default |
+| Scroll-linked progress or reveals | `animation-timeline: view()` / `scroll()` behind `@supports` | Runs off the main thread; fallback is the static end state |
+| Page or element morphs between states | View Transitions API, same-document first | Native snapshotting; degrades to an instant change |
+| Sequenced or interruptible motion driven by script | Web Animations API (`element.animate`) | Same engine as CSS, scriptable, no dependency |
+| Springs, gestures, drag, layout and shared-element transitions in React | Motion (`motion/react`) | Worth its size when layout animation or exit animation is the point |
+| Long pinned scroll scenes, complex timelines, SVG morphing, split text | GSAP with ScrollTrigger | Free to use but not open source; check its license terms before shipping it in a product that competes with Webflow tools |
+| 3D scenes | three.js, or React Three Fiber in React | Only when the 3D object is the subject; never as background decoration |
+| Rendered video, not UI | Remotion | Source-available with a company license above a small team size; it makes video files, not interface motion |
+
+If the project profile already lists a motion library, use it rather than adding a second one.
+Adding a library to animate fades and slides that CSS covers is a finding, not a choice.
+
+## Motion specification
+
+Every moving element in STUDIO work, and every sequence of more than one step in any mode, gets a
+row in `DESIGN.md` `## Motion`:
+
+| Field | Example |
+| --- | --- |
+| Element and intent | `.fiber` line: shows the path the service takes into the building |
+| Trigger | load, after fonts; or scroll into `.route` step 2; or press |
+| Sequence | line draws, then nodes appear in path order |
+| Duration and easing | 1200ms `--ease-out`; nodes 200ms each |
+| Stagger | nodes start when the line reaches them, not on a fixed step |
+| Interruption | a second press reverses from the current value; scroll back undraws |
+| State changes | idle, drawing, drawn; error state never animates |
+| Performance budget | transform, opacity, stroke-dashoffset only; no layout properties; 60 fps at 4x CPU slowdown |
+| Reduced motion | drawn statically in the end state |
+| Touch and keyboard | the same result without hover; focus never waits for an animation |
+| Fallback | without scroll timelines, the end state is shown |
+
+## Verifying motion
+
+A static screenshot cannot show motion quality. Evidence is one of:
+
+- frames: `slop-score <page> --motion --shots <dir>` pauses every time-based animation at 0, 33, 66
+  and 100 percent and saves the first screen at each point;
+- the animation inventory in the `slop-score` report: every running animation with its duration,
+  easing, iterations, whether it is scroll-driven, and any layout property it animates;
+- the reduced-motion pass in the same report, which lists animations still looping under
+  `prefers-reduced-motion: reduce`;
+- a browser trace for frame rate when the spec sets a budget.
+
+Judge sequence and timing from the frames and the inventory. If none of them exists, the motion
+criterion in `excellence.md` is reported as not evidenced, not scored.
+
 ## Motion claimed is motion shown
 
 If the plan says an element is magnetic, or a panel slides, or a number counts up, the built output

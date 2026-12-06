@@ -1,6 +1,6 @@
 {
   "name": "ad-design-engine",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "A design process for AI coding agents: brief, direction, a locked DESIGN.md, build, and a scored pre-flight against 84 signatures of generated design. Marketing and product modes, OKLCH tokens, the 2026 CSS baseline, WCAG 2.2 AA.",
   "author": { "name": "abhishekdh" },
   "homepage": "https://github.com/abhishekdh/ad-design-engine",

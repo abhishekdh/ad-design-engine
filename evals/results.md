@@ -20,4 +20,5 @@ sufficient.
 
 ## Baseline runs
 
-To be added with `node score-all.mjs` once `outputs/` holds baseline and skill builds for each brief.
+The first blind pilot (three held-out briefs, three arms, two judges) is reported in
+`docs/BENCHMARK-RESULTS.md`; mechanical scores are in `results-mechanical.md`.

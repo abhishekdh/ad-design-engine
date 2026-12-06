@@ -9,7 +9,7 @@ Direction before code. A gate before the build. A score before it ships.
 
 <br>
 
-![version](https://img.shields.io/badge/version-1.2.0-000000?style=for-the-badge)
+![version](https://img.shields.io/badge/version-1.3.0-000000?style=for-the-badge)
 ![license](https://img.shields.io/badge/license-MIT-000000?style=for-the-badge)
 ![modes](https://img.shields.io/badge/modes-marketing_·_product-000000?style=for-the-badge)
 ![baseline](https://img.shields.io/badge/CSS-2026_baseline-000000?style=for-the-badge)
@@ -226,18 +226,36 @@ npx slop-score path/to/index.html --shots ./shots
 
 ```
 Slop score: 12 / 100  (Authored)  [mechanical checks only]
-Rendered: yes, 1440 and 320
+Rendered: yes, 1440 and 320; dark scheme checked
 Hits:
   K5   5  thead > tr > th:nth-of-type(3)  contrast 4.25:1 at 16px, needs 4.5:1
   K2   4  header.site-header > a.wordmark  target 87x21 at 1440, under 24x24
   A11  3  first screen 1440x900  92% of pixels match the background
+Gates (independent of the score):
+  a11y: fail (axe-core 4.14.1)
+    color-contrast [serious]  th[scope="col"]:nth-child(3)  Elements must meet minimum color contrast ratio thresholds
+  keyboard: pass, 16/16 reached by Tab
+  runtime: pass
+Outcome: quality failure; a severity-5 defect blocks at any score; failed gates: a11y
 ```
 
-It checks the signatures a machine can check (dashes, focus removal, fluid type without `rem`,
-`transition: all`, `scale(0)` entrances, contrast, target sizes, overflow at 320, an empty first
-screen) and lists every signature it cannot, because those need eyes on the screenshot. It exits 2 on
-a Generated or Template band, so it can gate CI. Details in
+It checks the signatures a machine can check, in HTML, CSS and component source (JSX, TSX, Vue,
+Svelte, Astro, utility classes): dashes, focus removal, fluid type without `rem`, `transition: all`,
+`scale(0)` entrances, contrast in light and dark, target sizes, overflow at every width, an empty
+first screen. Beside the score it runs three release gates: axe-core accessibility rules, a keyboard
+walk that checks every focus stop is visible, and a runtime gate for exceptions and failed requests.
+With `--motion` it saves frames of every animation, because a screenshot cannot show motion. It
+lists every signature it cannot check, because those need eyes on the screenshot. Exit codes keep
+the outcomes apart for CI: 0 pass, 1 execution failure, 2 quality failure (including any severity-5
+defect at any score), 3 incomplete because the browser did not run. It writes text, JSON, SARIF
+for code scanning, or GitHub annotations; takes suppressions only with a written reason and reports
+the ones that no longer match; and with `--baseline` fails only on new findings. Details in
 [tools/slop-score/README.md](tools/slop-score/README.md).
+
+Two smaller tools sit beside it. `ad-profile` inspects a project before any design work and reports
+its stack, tokens, fonts, breakpoints and libraries, each marked as read from a file or inferred.
+`ad-tokens` compares a `design.tokens.json` (design-token interchange format) with the CSS and
+reports missing, mismatched and bypassed tokens.
 
 Note what the example shows: 12 is "Authored", and that page was a wireframe. The number is a floor.
 The skill's first-screen check is what caught it.
@@ -246,14 +264,50 @@ The skill's first-screen check is what caught it.
 
 ## Evidence
 
-- [evals/](evals/README.md): five briefs, a protocol for baseline-versus-skill runs, and
-  [results](evals/results.md) recorded only from builds that were actually generated.
+A first blind pilot: three held-out briefs, three arms (no design skill, another published design
+skill, this one), the same model, two judges who did not build anything and saw only screenshots
+under shuffled labels. Full method in [BENCHMARK-PROTOCOL](docs/BENCHMARK-PROTOCOL.md), every number
+and its caveats in [BENCHMARK-RESULTS](docs/BENCHMARK-RESULTS.md), raw pages and judgments in
+[evals/](evals/README.md).
+
+| | No skill | Other skill | ad-design-engine |
+| --- | ---: | ---: | ---: |
+| Pairs won, judge without rubric | 3 of 6 | 2 of 6 | 4 of 6 |
+| Pairs won, judge with `excellence.md` | 1 of 6 | 2 of 6 | 6 of 6 |
+| Release gates failed | 1 of 3 builds | 1 of 3 builds | 0 of 3 |
+| Mean tokens per build | 204k | 212k | 259k |
+| Mean wall time | 110 s | 163 s | 462 s |
+
+Both judges preferred this skill on the two product briefs. On the marketing brief the judge without
+a rubric preferred the other two: the skill steered away from the familiar warm bakery look, and the
+judge read the result as less like a bakery. That trade-off is the next thing to work on. Nine builds
+are a pilot, not proof.
+
+---
+
+## In Claude Code
+
+Natural language is the main interface; the skill triggers on design work. The plugin adds
+namespaced commands for the parts that run tools:
+
+| Command | Does |
+| --- | --- |
+| `/ad-design-engine:verify <page>` | Full phase 4: render, gates, slop score, excellence score, five checks |
+| `/ad-design-engine:score <page>` | The CLI only |
+| `/ad-design-engine:critique <page>` | Independent review by the `design-critic` agent, which sees only the evidence |
+| `/ad-design-engine:concepts <brief>` | Three genuinely different concept boards, then a stop |
+| `/ad-design-engine:profile [dir]` | Project inspection before design work |
+| `/ad-design-engine:tokens <tokens> <page>` | Token drift |
+| `/ad-design-engine:doctor` | Install check |
+
+An advisory hook runs the static checks after each edit to a UI file, in projects that have a
+`DESIGN.md`. It reports each finding once and never blocks unless `AD_DESIGN_STRICT=1`.
 
 ---
 
 ## What is inside
 
-`skills/ad-design-engine/SKILL.md` (~370 lines) carries the procedure. Everything else loads only when the phase needs it -
+`skills/ad-design-engine/SKILL.md` (~430 lines) carries the procedure. Everything else loads only when the phase needs it -
 progressive disclosure, so a simple task costs a fraction of the full corpus.
 
 | File | Phase | What it decides |
@@ -267,6 +321,11 @@ progressive disclosure, so a simple task costs a fraction of the full corpus.
 | `skills/ad-design-engine/references/anti-slop.md` | 1, 4 | 84 scored signatures · four bands · four direction faults · the four questions |
 | `skills/ad-design-engine/references/product-mode.md` | 1, 3 | density→pixels table · tables · forms · required state set · state-management ladder |
 | `skills/ad-design-engine/references/marketing-mode.md` | 1, 3 | 7 hero paradigms · variety budget · imagery priority · copy discipline |
+| `skills/ad-design-engine/references/context.md` | 0 | project inspection · reuse, extend, compose, create · context profiles with abstention · design memory |
+| `skills/ad-design-engine/references/concepts.md` | 0, 1 | execution modes FAST, PROFESSIONAL, STUDIO, COMPETITION · concept boards that differ in structure · judging |
+| `skills/ad-design-engine/references/excellence.md` | 4 | eight weighted quality criteria scored from screenshots · release gates |
+| `skills/ad-design-engine/assets/rules.json` | 4 | the canonical signature registry the CLI and docs are checked against |
+| `skills/ad-design-engine/assets/profiles.json` | 0 | 14 context profiles: marketing, SaaS, dashboards, data, editorial, commerce, mobile, luxury, dev tools, hybrid, decks, diagrams, charts, design-system docs |
 | `skills/ad-design-engine/references/aesthetics.md` | 1 | 8 aesthetic families defined by **mechanics**, so a look can be rebuilt rather than copied |
 
 ---
@@ -307,12 +366,15 @@ Stated plainly, because a tool that overstates its scope gets trusted in the wro
 - **The CLI checks a subset.** About a quarter of the signatures are mechanical and live in
   `tools/slop-score`. The rest, including all four direction faults, need an agent or a person looking
   at the rendered page. The CLI says which ones it skipped every time it runs.
+- **Automated accessibility is not conformance.** axe-core covers a subset of WCAG; the checklist in
+  `a11y.md` and a person looking at the page cover the rest.
+- **Chromium only.** Firefox and WebKit, visual regression and native mobile verification are not
+  built yet. A phone-width viewport is not a native app.
 - **No design-file integration.** No importing from or exporting to design tools.
-- **No token generator.** `DESIGN.md` is Markdown for humans and agents. `color.md` shows how to
-  export the palette in the 2025.10 design-token interchange format, but nothing emits it for you.
+- **No token generator.** `DESIGN.md` is Markdown for humans and agents; the optional
+  `design.tokens.json` is written by the agent and checked by `ad-tokens`, not generated for you.
 - **No framework adapters.** The platform guidance is standard CSS plus one framework-generation note.
   It does not generate components for a specific stack.
-- **No slash commands.** One skill, invoked by description match or by name.
 - **It sees through screenshots only.** Phase 4 renders the build at 1440 and 320 and scores from the
   images, but judgement still comes from an agent reading a screenshot. It narrows the space of bad
   output; it does not replace a person looking at the result.

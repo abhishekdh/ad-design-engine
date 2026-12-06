@@ -8,8 +8,9 @@ description: >
   auditing existing UI for generic-AI tells. Covers expressive/marketing and product-UI modes,
   current CSS platform features (OKLCH, container queries, anchor positioning, scroll-driven
   animation, CSS-first utility framework theming), and WCAG 2.2 AA.
-version: 1.2.0
 license: MIT
+metadata:
+  version: "1.3.0"
 ---
 
 # ad-design-engine
@@ -28,6 +29,8 @@ output. Work the phases in order.
 
 ```
 0  BRIEF        classify MARKETING | PRODUCT | TOUCH-UP
+                pick execution mode FAST | PROFESSIONAL | STUDIO | COMPETITION
+                inspect the project, pick a context profile or abstain
                 infer subject, audience, primary job
                 echo one line back
                 ask at most ONE question
@@ -41,8 +44,8 @@ output. Work the phases in order.
 2  LOCK         write DESIGN.md at project root
                 ═══ GATE 2 ═══ DESIGN.md exists before phase 3
 3  BUILD        construct against the lock, never around it
-4  PRE-FLIGHT   scored slop pass + accessibility pass
-                fix findings
+4  PRE-FLIGHT   render, release gates, slop score, excellence score
+                independent critic when available, at most two fix rounds
                 ═══ GATE 3 ═══ state the score before saying done
 ```
 
@@ -68,6 +71,22 @@ product screen built with marketing discipline is unusable. Failing toward dull 
 If the brief says TOUCH-UP but no `DESIGN.md` exists, it is not a touch-up. Say so, reclassify,
 continue at phase 0.
 
+### Execution mode and context
+
+Pick the execution mode from `references/concepts.md`: FAST for a scoped edit, PROFESSIONAL by
+default, STUDIO when craft or motion is the brief, COMPETITION when the direction is genuinely open
+or the user wants options. Each mode has a budget; two fix rounds is the ceiling everywhere.
+
+Inside an existing project, read `references/context.md` and inspect the project before anything else
+(`tools/slop-score/bin/ad-profile.js`, scoped to what the task touches). Reuse, then extend, then
+compose, then create: the existing tokens, components, fonts and libraries win unless the brief asks
+to replace them. Pick a context profile from `assets/profiles.json`, or say that none fits and use the
+mode baseline. If `.ad-design/memory.json` exists, read it; the new brief wins where they conflict.
+
+Autonomous work: if the user has delegated design decisions ("just build it", "don't ask"), Gate 1
+is recorded rather than awaited: present the plan in the reply, note `Gate 1: delegated`, and
+continue. Without that delegation, Gate 1 stays a stop.
+
 ### Infer
 
 Six signals, from the brief and the repo:
@@ -77,8 +96,8 @@ Six signals, from the brief and the repo:
 2. **Who it is for** - the audience decides density, tone, and how much explanation is needed.
 3. **Primary job** - the one thing a visitor must be able to do.
 4. **Vibe words** - the adjectives the human used. Quote them back; they are the brief.
-5. **Existing assets** - a logo, a brand palette, a `DESIGN.md`, existing tokens in the repo.
-   Anything that exists wins over anything you would invent.
+5. **Existing assets** - a logo, a brand palette, a `DESIGN.md`, existing tokens in the repo, as
+   found by the project inspection. Anything that exists wins over anything you would invent.
 6. **Quiet constraints** - "government", "medical", "for my grandmother", "enterprise procurement".
    These **override aesthetics**. Trust beats novelty every time.
 
@@ -89,7 +108,7 @@ If the brief does not identify the subject, propose one concretely and confirm.
 Emit exactly one line before doing anything else:
 
 > Reading this as: a `<page or screen kind>` for `<audience>`, whose job is `<primary job>`, in a
-> `<vibe>` language, mode `<MARKETING|PRODUCT>`.
+> `<vibe>` language, mode `<MARKETING|PRODUCT>`, `<execution mode>`, profile `<id | none>`.
 
 ### Ask
 
@@ -147,9 +166,16 @@ Ask: if I ran a similar brief through a similar process, would I land here? If y
 default, not a choice. Revise it and **say what you changed and why**. This sentence is part of the
 deliverable, not commentary on it.
 
+### Competing concepts
+
+In COMPETITION mode, produce three concept boards instead of one plan, following
+`references/concepts.md`. They must differ in at least four structural dimensions, not in color, and
+pass the difference test. An independent judge scores them when one is available; the human picks,
+rejects or combines.
+
 ### Present, then stop
 
-Show the plan. **Gate 1.** No code until approved.
+Show the plan, or the boards. **Gate 1.** No code until approved.
 
 ---
 
@@ -191,6 +217,13 @@ durations <set>, easing <set>, what is allowed to move: <list>
 
 `## Rejected` matters. Without it a later session re-proposes what was already ruled out.
 
+Optional machine-readable companion: `design.tokens.json` next to `DESIGN.md`, in the Design Tokens
+Community Group format (`$value`, `$type`, groups, `{alias}` references), holding the palette, type,
+space, radius, elevation and motion values. Token `color.surface` maps to `--color-surface` in CSS.
+Approved deviations go in `$extensions["ad-design-engine"].exceptions` with a reason. Phase 4 checks
+the build against it with `tools/slop-score/bin/ad-tokens.js`. In a monorepo, put a `DESIGN.md`
+(and tokens) in each package that has its own look; the nearest one above a file is its lock.
+
 **Gate 2.** `DESIGN.md` exists before any component is written.
 
 ---
@@ -226,8 +259,17 @@ over your intentions.
 
 ### Render first, or the score is void
 
-Open the build. Screenshot it at 1280 and at 320. A picture is worth 1000 tokens, and half the
+Open the build. Screenshot it at 1440x900 and at 320. A picture is worth 1000 tokens, and half the
 signatures in the detector describe how something *looks*, which source text cannot answer.
+
+When the CLI is available, run it; it renders, saves the screenshots and runs the release gates:
+
+```
+node tools/slop-score/bin/slop-score.js <page> --mode <marketing|product> --shots <dir> [--motion]
+```
+
+Exit 0 pass, 2 quality failure, 3 incomplete (something did not run), 1 execution failure. Exit 3 is
+never a pass.
 
 If the environment cannot render, you may still score, but you must report `Rendered: no` and call
 the band **provisional**. You may not write the word "done", "ship", or "Authored" against an
@@ -273,6 +315,8 @@ description in check 5. If it does not, the detector is missing a row: add it to
 > Direction faults: `<A5 | A6 | A7 | A10 | none>`.
 > First screen: `<the one-sentence description of the 1440x900 screenshot>`.
 > Accessibility: `<pass, or the failing criteria>`.
+> Gates: a11y `<pass|fail|not run>`, keyboard `<..>`, runtime `<..>`, job `<..>`, build `<..>`.
+> Excellence: `<n>`/100 - band `<name>`, lowest criteria `<..>`.
 
 | Score | Band | Action |
 | --- | --- | --- |
@@ -285,7 +329,18 @@ description in check 5. If it does not, the detector is missing a row: add it to
 first-screen description, returns the work to phase 1 even at a score of 4. Those say the wrong thing
 was built well.
 
-**Gate 3.** Never report done without the score.
+### Excellence, gates and the critic
+
+Score the eight criteria in `references/excellence.md` from the screenshots. It is a second number,
+not a replacement: neither score compensates for the other, and any failed release gate blocks the
+release whatever both numbers say.
+
+When the `design-critic` agent (or another reviewer who did not build it) is available, give it the
+brief, `DESIGN.md`, the screenshots and the `slop-score --json` report, nothing else. Fix its findings,
+then ask it once more to check only those. Two rounds is the limit; after that, report what still
+fails.
+
+**Gate 3.** Never report done without the score, the gates and the excellence band.
 
 ### A low score is not a finished design
 
@@ -341,6 +396,11 @@ Each file declares the phase that reads it. Pull only what the current phase nee
 | `references/anti-slop.md` | 1, 4 | The scored detector |
 | `references/product-mode.md` | 0, 1, 3 | Tables, forms, state sets, component discipline |
 | `references/marketing-mode.md` | 0, 1, 3 | Hero, section structure, imagery, copy register |
+| `references/context.md` | 0 | Project inspection, preservation order, context profiles, design memory |
+| `references/concepts.md` | 0, 1 | Execution modes and budgets, competing concepts, judging |
+| `references/excellence.md` | 4 | The positive design score, release gates |
+| `assets/rules.json` | 4 | Canonical signature registry used by the CLI |
+| `assets/profiles.json` | 0 | Context profiles, schema in `assets/knowledge.schema.json` |
 | `references/aesthetics.md` | 1 | Eight aesthetic families as mechanics, and what each one actually requires |
 
 ---
@@ -356,6 +416,9 @@ These thoughts mean stop.
 | "The plan is obviously good, I'll start while they read it" | Gate 1 is the approval, not the plan's length |
 | "I'll write `DESIGN.md` after, once things settle" | Then it documents what happened instead of governing it. It is a lock, not a log |
 | "This one value doesn't need to go in the lock" | That is the first of thirty |
+| "The slop score is 3, so it is good" without an excellence score | Absence of defaults is not quality. Score excellence too |
+| "Let me add GSAP for these fades" | CSS covers fades. A library needs a reason in `DESIGN.md` |
+| "I'll replace their components with nicer ones" | Reuse, extend, compose, then create. The stack is not yours to swap |
 | "It looks good, no need to score it" | "Looks good" is the exact feeling generic output produces. Score it |
 | "The score is 48 but the execution is solid" | 41+ means the direction is wrong. Execution cannot save it |
 | "It scored 3, so it's good" | It scored 3 because you removed things. Run the five checks. A blank page scores 0 |

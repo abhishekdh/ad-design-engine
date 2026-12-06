@@ -1,0 +1,695 @@
+{
+ "version": "1.3.0",
+ "bands": [
+  {
+   "max": 20,
+   "name": "Authored"
+  },
+  {
+   "max": 40,
+   "name": "Assisted"
+  },
+  {
+   "max": 65,
+   "name": "Generated"
+  },
+  {
+   "max": null,
+   "name": "Template"
+  }
+ ],
+ "rules": [
+  {
+   "id": "T1",
+   "severity": 5,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "static",
+   "title": "Any em dash (`—`) or en dash used as a sentence separator in user-visible copy"
+  },
+  {
+   "id": "T2",
+   "severity": 4,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "\"Not just X, but Y\" / \"It's not about X, it's about Y\" construction"
+  },
+  {
+   "id": "T3",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Escalating triads: \"faster, smarter, better\""
+  },
+  {
+   "id": "T4",
+   "severity": 4,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "static",
+   "title": "Vague power words carrying the value proposition: seamless, robust, cutting-edge, elevate, unlock, transform, revolutionize, leverage, empow"
+  },
+  {
+   "id": "T5",
+   "severity": 5,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Headline says nothing checkable - could belong to any product in any industry"
+  },
+  {
+   "id": "T6",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "static",
+   "title": "Emoji as section markers or bullet icons"
+  },
+  {
+   "id": "T7",
+   "severity": 4,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "A single word in a headline colored or italicized for emphasis"
+  },
+  {
+   "id": "T8",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "An eyebrow label that restates the heading below it"
+  },
+  {
+   "id": "T9",
+   "severity": 2,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Rhetorical question as a section heading"
+  },
+  {
+   "id": "T10",
+   "severity": 5,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Invented metrics, fake logos, placeholder testimonials presented as real"
+  },
+  {
+   "id": "C1",
+   "severity": 5,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "static",
+   "title": "The synthetic gradient: violet-to-pink or blue-to-violet, usually at 135deg"
+  },
+  {
+   "id": "C2",
+   "severity": 4,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "The default blue-and-violet accent pair"
+  },
+  {
+   "id": "C3",
+   "severity": 5,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "The warm-cream-plus-terracotta cluster (see `color.md` for the exact hex set)"
+  },
+  {
+   "id": "C4",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Near-black background plus exactly one acid accent, with nothing between them"
+  },
+  {
+   "id": "C5",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "A tinted near-black used as if it were neutral black"
+  },
+  {
+   "id": "C6",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "More than one accent hue with no documented job for each"
+  },
+  {
+   "id": "C7",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Chroma above 0.20 on a large surface"
+  },
+  {
+   "id": "C8",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Glassmorphism: translucent panel plus backdrop blur, as a default rather than a decision"
+  },
+  {
+   "id": "C9",
+   "severity": 4,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "static",
+   "title": "Gradient text on a heading"
+  },
+  {
+   "id": "C10",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "State communicated by color alone"
+  },
+  {
+   "id": "C11",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Dead-neutral grays (chroma exactly 0) alongside a chromatic brand"
+  },
+  {
+   "id": "Y1",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "The current default interface sans, unmodified, with no companion and no tracking work"
+  },
+  {
+   "id": "Y2",
+   "severity": 4,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Two faces from the same classification"
+  },
+  {
+   "id": "Y3",
+   "severity": 4,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Three or more type families"
+  },
+  {
+   "id": "Y4",
+   "severity": 3,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Free display serif over neutral sans, chosen by default rather than argued for"
+  },
+  {
+   "id": "Y5",
+   "severity": 5,
+   "modes": "both",
+   "class": "defect",
+   "check": "static",
+   "title": "Fluid type with no `rem` term in the `clamp()` middle"
+  },
+  {
+   "id": "Y6",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "More than 7 distinct sizes in use"
+  },
+  {
+   "id": "Y7",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "static",
+   "title": "Hand-broken headline using `<br>`"
+  },
+  {
+   "id": "Y8",
+   "severity": 3,
+   "modes": "PRODUCT",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Numeric column without tabular figures"
+  },
+  {
+   "id": "Y9",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Display type at line-height 1.5 or looser"
+  },
+  {
+   "id": "L1",
+   "severity": 4,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Three equal cards side by side as the primary content pattern"
+  },
+  {
+   "id": "L2",
+   "severity": 4,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Every section centered, single column, same width"
+  },
+  {
+   "id": "L3",
+   "severity": 4,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Alternating image-left / image-right beyond two consecutive sections"
+  },
+  {
+   "id": "L4",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Numbered markers (01/02/03) on content that is not a sequence"
+  },
+  {
+   "id": "L5",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Icon-in-a-rounded-square above every feature heading"
+  },
+  {
+   "id": "L6",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Everything in a bordered card, including the primary element"
+  },
+  {
+   "id": "L7",
+   "severity": 4,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Hero taller than the viewport, or more than 4 text elements in it"
+  },
+  {
+   "id": "L8",
+   "severity": 3,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Uniform vertical rhythm - every section the same height and padding"
+  },
+  {
+   "id": "L9",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "A spacing value off the scale (`padding: 13px`)"
+  },
+  {
+   "id": "L10",
+   "severity": 2,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Section header split into heading-left / paragraph-right"
+  },
+  {
+   "id": "L11",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Grid cells added to complete a rectangle rather than to hold content"
+  },
+  {
+   "id": "L12",
+   "severity": 2,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "More eyebrow labels than `ceil(sections / 3)`"
+  },
+  {
+   "id": "L13",
+   "severity": 2,
+   "modes": "both",
+   "class": "defect",
+   "check": "static",
+   "title": "`100vh` instead of `100dvh` on a full-height element"
+  },
+  {
+   "id": "M1",
+   "severity": 4,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Uniform fade-and-slide-up on every section, roughly 30px over 300-600ms"
+  },
+  {
+   "id": "M2",
+   "severity": 5,
+   "modes": "both",
+   "class": "defect",
+   "check": "static",
+   "title": "No reduced-motion branch above `MOTION_INTENSITY` 3"
+  },
+  {
+   "id": "M3",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Animating a layout property (`width`, `height`, `top`, `margin`)"
+  },
+  {
+   "id": "M4",
+   "severity": 3,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "More than one perpetually looping element"
+  },
+  {
+   "id": "M5",
+   "severity": 3,
+   "modes": "PRODUCT",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Any perpetual motion at all"
+  },
+  {
+   "id": "M6",
+   "severity": 4,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Scroll position driven from component state"
+  },
+  {
+   "id": "M7",
+   "severity": 3,
+   "modes": "PRODUCT",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Bounce or spring easing on a product control"
+  },
+  {
+   "id": "M8",
+   "severity": 5,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Motion described in the plan but not present in the build"
+  },
+  {
+   "id": "M9",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Symmetric easing on an entrance"
+  },
+  {
+   "id": "M10",
+   "severity": 3,
+   "modes": "both",
+   "class": "defect",
+   "check": "static",
+   "title": "An entrance that starts from `scale(0)`"
+  },
+  {
+   "id": "M11",
+   "severity": 2,
+   "modes": "both",
+   "class": "defect",
+   "check": "static",
+   "title": "`transition: all`"
+  },
+  {
+   "id": "M12",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Stagger in equal steps, or a group stagger over 500ms total"
+  },
+  {
+   "id": "M13",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "One element both scrubbed by scroll and triggered by a threshold"
+  },
+  {
+   "id": "M14",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "static",
+   "title": "Hover motion with no `(hover: hover)` gate, so touch screens keep it stuck on"
+  },
+  {
+   "id": "M15",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "A node or endpoint that appears before the line leading to it has arrived"
+  },
+  {
+   "id": "M16",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Ease-in on an entrance, or easing on a scroll-scrubbed value"
+  },
+  {
+   "id": "M17",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "An error shake that repeats, does not decay, or runs under reduced motion"
+  },
+  {
+   "id": "K1",
+   "severity": 5,
+   "modes": "both",
+   "class": "defect",
+   "check": "static",
+   "title": "`outline: none` on focus with no replacement indicator"
+  },
+  {
+   "id": "K2",
+   "severity": 4,
+   "modes": "both",
+   "class": "defect",
+   "check": "rendered",
+   "title": "Interactive target under 24x24 CSS px"
+  },
+  {
+   "id": "K3",
+   "severity": 4,
+   "modes": "PRODUCT",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Placeholder used as the field label"
+  },
+  {
+   "id": "K4",
+   "severity": 4,
+   "modes": "PRODUCT",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Missing states: no hover, or no focus, or no disabled, or no loading, or no error, or no empty"
+  },
+  {
+   "id": "K5",
+   "severity": 5,
+   "modes": "both",
+   "class": "defect",
+   "check": "rendered",
+   "title": "Body text below 4.5:1, or muted text produced with `opacity`"
+  },
+  {
+   "id": "K6",
+   "severity": 5,
+   "modes": "both",
+   "class": "defect",
+   "check": "visual",
+   "title": "Import of a package that is not in the manifest"
+  },
+  {
+   "id": "K7",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Mixed icon sets, or mixed stroke widths"
+  },
+  {
+   "id": "K8",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "static",
+   "title": "`z-index` outside the three declared layers"
+  },
+  {
+   "id": "K9",
+   "severity": 3,
+   "modes": "both",
+   "class": "defect",
+   "check": "static",
+   "title": "Images without `width` and `height`"
+  },
+  {
+   "id": "K10",
+   "severity": 3,
+   "modes": "both",
+   "class": "defect",
+   "check": "rendered",
+   "title": "Untested at 320px"
+  },
+  {
+   "id": "K11",
+   "severity": 4,
+   "modes": "PRODUCT",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Only the happy path built - no empty, loading, or error state"
+  },
+  {
+   "id": "K12",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Dark mode implemented by two mechanisms at once"
+  },
+  {
+   "id": "A1",
+   "severity": 4,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Grayscale or near-grayscale only, where the brief did not ask for restraint and no other element carries the weight"
+  },
+  {
+   "id": "A2",
+   "severity": 4,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Monospace on labels, eyebrows, captions, or prose that is neither code nor data"
+  },
+  {
+   "id": "A3",
+   "severity": 3,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Hairline rules are the only structural device: no fill, no mass, no image, no material anywhere"
+  },
+  {
+   "id": "A4",
+   "severity": 2,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Zero radius, zero shadow, zero texture, adopted together as taste with no documented reason"
+  },
+  {
+   "id": "A5",
+   "severity": 5,
+   "modes": "MARKETING",
+   "class": "direction-fault",
+   "check": "visual",
+   "title": "The page is about its own construction, its process, or its own scoring, rather than about the subject"
+  },
+  {
+   "id": "A6",
+   "severity": 4,
+   "modes": "both",
+   "class": "direction-fault",
+   "check": "visual",
+   "title": "More than two visible placeholders in something presented as finished"
+  },
+  {
+   "id": "A7",
+   "severity": 5,
+   "modes": "both",
+   "class": "direction-fault",
+   "check": "visual",
+   "title": "Realized dials deviate from the declared dials by 2 or more on any axis"
+  },
+  {
+   "id": "A8",
+   "severity": 3,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Nothing on the page has a source other than the stylesheet: no image, illustration, texture, data visual, or found material"
+  },
+  {
+   "id": "A9",
+   "severity": 3,
+   "modes": "both",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Technical notation as decoration: codes, IDs, severities, or ratios displayed with no system behind them"
+  },
+  {
+   "id": "A10",
+   "severity": 4,
+   "modes": "MARKETING",
+   "class": "direction-fault",
+   "check": "visual",
+   "title": "The bold moment named in `DESIGN.md` is not visible in the first 1440x900 screen, or is too small to notice there"
+  },
+  {
+   "id": "A11",
+   "severity": 3,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "rendered",
+   "title": "Half or more of the first screen is empty, with no image, visual, or argued reason holding the space"
+  },
+  {
+   "id": "A12",
+   "severity": 4,
+   "modes": "MARKETING",
+   "class": "heuristic",
+   "check": "visual",
+   "title": "Every section is a heading over text or a list: no section carries a number, image, diagram, or other non-text element"
+  }
+ ]
+}

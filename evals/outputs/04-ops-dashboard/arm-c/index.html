@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC-04 Reno floor board, Shift B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#orders">Skip to oldest open orders</a>
+
+<header class="rail">
+  <h1>DC-04 Reno floor board</h1>
+  <p>Shift B, 14:00 to 22:30. Lead: M. Okafor</p>
+  <p>Updated <span class="mono">15:48:12</span></p>
+  <p class="cutoff">Next cutoff: UPS Ground at <strong>17:00</strong>, in 1 h 12 min. 214 orders for it not yet packed.</p>
+</header>
+
+<main>
+  <section class="kpis" aria-label="Shift headline numbers">
+    <div class="kpi">
+      <h2>Orders waiting to pick</h2>
+      <span class="num">1,284</span>
+      <p><b>4,912</b> lines released to the floor. <span class="delta-bad">+96</span> since 14:00.</p>
+    </div>
+    <div class="kpi">
+      <h2>Pick rate, this hour</h2>
+      <span class="num">412<small class="unit"> lines/h</small></span>
+      <p>Target <b>450</b>. <span class="delta-bad">38 under</span>. 3-hour average <b>425</b>.</p>
+    </div>
+    <div class="kpi">
+      <h2>Late shipments</h2>
+      <span class="num late">37</span>
+      <p>Open orders past their ship-by time. <b>14</b> of them over 24 h late.</p>
+    </div>
+  </section>
+
+  <div class="mid">
+    <section class="panel chart" aria-labelledby="rate-h">
+      <div class="panel-head">
+        <h2 id="rate-h">Lines picked per hour, 06:00 to 22:00</h2>
+        <p class="meta">15:00 hour is projected from 48 minutes</p>
+      </div>
+      <div class="chart-scroll" tabindex="0" role="region" aria-label="Pick rate chart, scrollable on small screens"><div id="chart"></div></div>
+      <ul class="legend">
+        <li><i style="background:var(--color-text)"></i>Picked, at or over target</li>
+        <li><i style="background:var(--color-risk)"></i>Picked, under target</li>
+        <li><i style="background:var(--color-tape);outline:1px solid var(--color-text)"></i>Carrier cutoff</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="late-h">
+      <div class="panel-head">
+        <h2 id="late-h">Late shipments by carrier</h2>
+        <p class="meta">37 orders</p>
+      </div>
+      <ul class="carriers" id="carriers"></ul>
+      <h3 class="sub">What is holding the late orders among the 50 oldest</h3>
+      <ul class="carriers reasons" id="reasons"></ul>
+    </section>
+  </div>
+
+  <section class="panel" id="orders" aria-labelledby="orders-h" tabindex="-1">
+    <div class="panel-head">
+      <h2 id="orders-h">50 oldest open orders</h2>
+      <p class="meta">Received to now. Sorted oldest first.</p>
+    </div>
+    <div class="toolbar">
+      <fieldset>
+        <legend>Status</legend>
+        <button class="chip" type="button" data-status="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-status="late" aria-pressed="false">Late</button>
+        <button class="chip" type="button" data-status="risk" aria-pressed="false">At risk</button>
+      </fieldset>
+      <fieldset>
+        <legend>Zone</legend>
+        <button class="chip" type="button" data-zone="all" aria-pressed="true">All zones</button>
+        <button class="chip" type="button" data-zone="A" aria-pressed="false">A ambient</button>
+        <button class="chip" type="button" data-zone="B" aria-pressed="false">B bulk</button>
+        <button class="chip" type="button" data-zone="C" aria-pressed="false">C cold</button>
+        <button class="chip" type="button" data-zone="M" aria-pressed="false">M mezzanine</button>
+      </fieldset>
+      <p class="count" id="count" aria-live="polite"></p>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Oldest open orders table, scrollable">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Order</th>
+            <th scope="col">Customer</th>
+            <th scope="col">Service</th>
+            <th scope="col">Zone</th>
+            <th scope="col" class="num" data-key="lines"><button class="sort" type="button">Lines</button></th>
+            <th scope="col">Holding it up</th>
+            <th scope="col" class="num" data-key="age" aria-sort="descending"><button class="sort" type="button">Age</button></th>
+            <th scope="col" class="num" data-key="shipBy"><button class="sort" type="button">Ship by</button></th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+// Snapshot data. ponytail: static seeded data, replace with the WMS feed.
+const NOW = new Date(2026, 11, 7, 15, 48);
+const HOUR = 36e5;
+
+// ---- Shift chart (SVG)
+(function chart() {
+  const picked = [388, 441, 463, 472, 455, 430, 371, 438, 424, 412]; // 06..15
+  const target = 450, W = 800, H = 260, L = 44, R = 64, T = 56, B = 26;
+  const x = h => L + (h - 6) / 16 * (W - L - R);
+  const y = v => T + (1 - v / 550) * (H - T - B);
+  const cutoffs = [[14, "USPS", true], [17, "UPS Ground"], [18.5, "FedEx Ground"], [20, "LTL linehaul"]];
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="chart-t"><title id="chart-t">Lines picked per hour: ${picked.map((v, i) => `${String(6 + i).padStart(2, "0")}:00 ${v}`).join(", ")}. Target 450.</title>`;
+  for (const v of [0, 150, 300, 450]) s += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--color-border)"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" font-family="IBM Plex Mono" fill="var(--color-text-muted)">${v}</text>`;
+  for (let h = 6; h <= 22; h += 2) s += `<text x="${x(h)}" y="${H - 8}" text-anchor="middle" font-size="11" font-family="IBM Plex Mono" fill="var(--color-text-muted)">${String(h).padStart(2, "0")}</text>`;
+  const bw = (W - L - R) / 16 - 6;
+  picked.forEach((v, i) => {
+    const under = v < target, last = i === picked.length - 1;
+    s += `<rect x="${x(6 + i) + 3}" y="${y(v)}" width="${bw}" height="${y(0) - y(v)}" fill="${under ? "var(--color-risk)" : "var(--color-text)"}"${last ? ' fill-opacity="0.5" stroke="var(--color-risk)" stroke-dasharray="3 2"' : ""}/>`;
+  });
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(target)}" y2="${y(target)}" stroke="var(--color-text)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W - R}" y="${y(target) - 6}" text-anchor="end" font-size="12" font-weight="600" fill="var(--color-text)">Target 450</text>`;
+  // Shift change
+  s += `<line x1="${x(14)}" x2="${x(14)}" y1="${T - 4}" y2="${y(0)}" stroke="var(--color-text-muted)" stroke-dasharray="2 3"/>`;
+  // Cutoff tape: yellow-and-ink hazard marks along the top
+  s += `<defs><pattern id="hz" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="var(--color-tape)"/><rect width="4" height="10" fill="var(--color-text)"/></pattern></defs>`;
+  cutoffs.forEach(([h, name, gone], i) => {
+    s += `<rect x="${x(h) - 3}" y="${T - 4}" width="6" height="${y(0) - T + 4}" fill="${gone ? "var(--color-border)" : "url(#hz)"}"/>`;
+    s += `<text x="${x(h) + 7}" y="${i % 2 ? T - 26 : T - 10}" font-size="12" font-weight="600" fill="var(--color-text)">${name} ${String(Math.floor(h)).padStart(2, "0")}:${h % 1 ? "30" : "00"}${gone ? " (left)" : ""}</text>`;
+  });
+  const nx = x(15 + 48 / 60);
+  s += `<line x1="${nx}" x2="${nx}" y1="${T - 4}" y2="${y(0)}" stroke="var(--color-text)" stroke-width="2"/><text x="${nx - 6}" y="${y(505)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--color-text)">Now 15:48</text>`;
+  document.getElementById("chart").innerHTML = s + "</svg>";
+})();
+
+// ---- Late by carrier
+(function carriers() {
+  const rows = [["UPS Ground", 14, "9 of them in zone C cold"], ["FedEx Ground", 11, ""], ["USPS Priority", 8, "Truck left 14:00, next pickup 07:30"], ["LTL linehaul", 4, ""]];
+  document.getElementById("carriers").innerHTML = rows.map(([n, c, note]) =>
+    `<li><span>${n}</span><span class="bar" aria-hidden="true"><span style="width:${c / 14 * 100}%"></span></span><span class="n">${c}</span>${note ? `<small>${note}</small>` : ""}</li>`).join("");
+})();
+
+// ---- Orders
+let seed = 4041;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pick = a => a[Math.floor(rnd() * a.length)];
+const customers = ["Halvorsen Outdoor", "Tri-County Hardware", "Mesa Pet Supply", "Northline Medical", "Bright Path Schools", "Kessler Auto Parts", "Juniper & Co.", "Sierra Brew Supply", "Pacific Craft House", "Redwood Office", "Lumen Lighting", "Copperleaf Home", "Granite Peak Sports", "Valley Garden Center", "Harbor Marine"];
+const services = [["UPS Ground", 48], ["FedEx Ground", 48], ["USPS Priority", 24], ["LTL linehaul", 72], ["UPS Ground", 72]];
+const blockers = [
+  () => `<b>Short pick</b>: SKU <span class="mono">${40 + Math.floor(rnd() * 20)}-${1000 + Math.floor(rnd() * 8999)}</span>, ${1 + Math.floor(rnd() * 3)} of 6`,
+  () => `<b>Awaiting replen</b>, aisle ${10 + Math.floor(rnd() * 20)}`,
+  () => `<b>Credit hold</b>, released to AR 09:12`,
+  () => `<b>Address check</b>, carrier rejected`,
+  () => `<b>Pack QC</b>, station 4`,
+  () => `<b>Hazmat paperwork</b> missing`,
+  () => `In wave <span class="mono">W-15${30 + Math.floor(rnd() * 9)}</span>`,
+  () => `In wave <span class="mono">W-15${30 + Math.floor(rnd() * 9)}</span>`,
+];
+const orders = Array.from({ length: 50 }, (_, i) => {
+  const age = 76 - i * 1.25 - rnd() * 0.9;
+  const [service, sla] = pick(services);
+  const received = new Date(NOW - age * HOUR);
+  const shipBy = new Date(+received + sla * HOUR);
+  const left = (shipBy - NOW) / HOUR;
+  return {
+    id: "SO-" + (418200 + Math.floor(rnd() * 9000)), customer: pick(customers), service, sla,
+    zone: pick(["A", "A", "B", "C", "M"]), lines: 1 + Math.floor(rnd() * 38),
+    blocker: pick(blockers)(), age, shipBy, status: left < 0 ? "late" : left < 22.5 - (15 + 48 / 60) ? "risk" : "ok",
+  };
+});
+
+const fmtAge = h => `${Math.floor(h / 24) ? Math.floor(h / 24) + "d " : ""}${Math.floor(h % 24)}h ${String(Math.floor(h % 1 * 60)).padStart(2, "0")}m`;
+const fmtShip = d => `${d.toDateString() === NOW.toDateString() ? "Today" : d.toLocaleDateString("en-US", { weekday: "short" })} ${d.toTimeString().slice(0, 5)}`;
+const STATUS = { late: "Late", risk: "At risk", ok: "On track" };
+const view = { status: "all", zone: "all", key: "age", dir: -1 };
+const tbody = document.getElementById("rows"), count = document.getElementById("count");
+const state = new URLSearchParams(location.search).get("state");
+
+function stateRow(title, body, action) {
+  return `<tr><td colspan="9"><div class="state"><h3>${title}</h3><p>${body}</p>${action || ""}</div></td></tr>`;
+}
+
+function render() {
+  if (state === "loading") {
+    tbody.innerHTML = Array.from({ length: 8 }, () => `<tr class="skel">${"<td><span></span></td>".repeat(9)}</tr>`).join("");
+    count.textContent = "Loading orders";
+    return;
+  }
+  if (state === "error") {
+    tbody.innerHTML = stateRow("Order feed stopped at 15:31", "The WMS sync timed out. This table may be 17 minutes old. It retries every 60 seconds.", `<button class="chip" type="button" onclick="location.search=''">Retry now</button>`);
+    count.textContent = "Feed error";
+    return;
+  }
+  if (state === "empty") {
+    tbody.innerHTML = stateRow("No open orders", "Every released order has been picked. The next wave releases at 16:00 and its orders will appear here.");
+    count.textContent = "0 orders";
+    return;
+  }
+  const rows = orders
+    .filter(o => (view.status === "all" || o.status === view.status) && (view.zone === "all" || o.zone === view.zone))
+    .sort((a, b) => (a[view.key] - b[view.key]) * view.dir);
+  count.textContent = `${rows.length} of 50 orders`;
+  if (!rows.length) {
+    tbody.innerHTML = stateRow("No orders match these filters", "None of the 50 oldest open orders fit this status and zone together.", `<button class="chip" type="button" id="clear">Clear filters</button>`);
+    document.getElementById("clear").onclick = () => setFilter({ status: "all", zone: "all" });
+    return;
+  }
+  tbody.innerHTML = rows.map(o => `<tr>
+    <td class="id">${o.id}</td><td>${o.customer}</td><td>${o.service}, ${o.sla} h</td><td>${o.zone}</td>
+    <td class="num">${o.lines}</td><td class="blocker">${o.blocker}</td>
+    <td class="num">${fmtAge(o.age)}</td><td class="num time">${fmtShip(o.shipBy)}</td>
+    <td><span class="status ${o.status}">${STATUS[o.status]}</span></td></tr>`).join("");
+}
+
+function setFilter(next) {
+  Object.assign(view, next);
+  document.querySelectorAll("[data-status]").forEach(b => b.setAttribute("aria-pressed", b.dataset.status === view.status));
+  document.querySelectorAll("[data-zone]").forEach(b => b.setAttribute("aria-pressed", b.dataset.zone === view.zone));
+  render();
+}
+document.querySelectorAll("[data-status]").forEach(b => b.onclick = () => setFilter({ status: b.dataset.status }));
+document.querySelectorAll("[data-zone]").forEach(b => b.onclick = () => setFilter({ zone: b.dataset.zone }));
+document.querySelectorAll("th[data-key]").forEach(th => th.querySelector("button").onclick = () => {
+  view.dir = view.key === th.dataset.key ? -view.dir : -1;
+  view.key = th.dataset.key;
+  document.querySelectorAll("th[data-key]").forEach(o => o === th ? o.setAttribute("aria-sort", view.dir < 0 ? "descending" : "ascending") : o.removeAttribute("aria-sort"));
+  render();
+});
+(function reasons() {
+  const m = {};
+  orders.filter(o => o.status === "late").forEach(o => { const k = o.blocker.match(/<b>(.*?)<\/b>/)?.[1] || "Waiting in a pick wave"; m[k] = (m[k] || 0) + 1; });
+  const rows = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 4), max = rows[0][1];
+  document.getElementById("reasons").innerHTML = rows.map(([n, c]) => `<li><span>${n}</span><span class="bar" aria-hidden="true"><span style="width:${c / max * 100}%"></span></span><span class="n">${c}</span></li>`).join("");
+})();
+if (state) document.querySelectorAll(".chip[data-status], .chip[data-zone]").forEach(b => b.disabled = true);
+render();
+</script>
+</body>
+</html>

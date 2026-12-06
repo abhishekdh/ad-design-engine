@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren Street Bakehouse · Weekend bread pre-orders</title>
+<meta name="description" content="Sourdough, rye and seeded loaves baked Saturday morning on Wren Street. Pre-order by Thursday 8pm, collect Saturday or Sunday.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,50&family=Commissioner:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#order">Skip to the order slip</a>
+
+<header class="top">
+  <a class="mark" href="#" aria-label="Wren Street Bakehouse, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 26c0-9 6.5-15 14-15s14 6 14 15c0 2-1.5 3-3.5 3h-21C7.5 29 6 28 6 26Z" fill="currentColor"/><path d="M14 17l3 6M20 15v7M26 17l-3 6" stroke="var(--paper)" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Wren Street<br>Bakehouse</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#bake">This weekend</a>
+    <a href="#how">How it works</a>
+    <a href="#visit">Find us</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">No. 14 Wren Street &middot; open Saturday &amp; Sunday</p>
+    <h1>Weekend bread, <em>baked once,</em> kept for you.</h1>
+    <div class="hero-foot">
+      <p class="lede">We mix on Thursday, shape on Friday and bake from 4am Saturday. There are only so many loaves an oven holds, so tell us what you want and we will put it aside with your name on the bag.</p>
+      <div class="deadline" role="note">
+        <span class="deadline-label">Orders close</span>
+        <strong>Thursday, 8pm</strong>
+        <span id="countdown" class="deadline-count"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="bake" class="bake" aria-labelledby="bake-title">
+    <div class="bake-head">
+      <h2 id="bake-title">On the board this weekend</h2>
+      <p>Bake of 12 &amp; 13 December. Numbers are what is left to reserve.</p>
+    </div>
+
+    <form id="order" class="slip" novalidate>
+      <ol class="loaves">
+        <li class="loaf" data-price="6.50">
+          <div class="loaf-text">
+            <h3>Wren Street country</h3>
+            <p>Our everyday sourdough. 20% wholemeal from Gilchesters, 36-hour ferment, dark crust. 900g.</p>
+            <p class="left"><span>22</span> left</p>
+          </div>
+          <span class="price">£6.50</span>
+          <div class="qty" role="group" aria-label="Quantity of Wren Street country">
+            <button type="button" data-step="-1" aria-label="One fewer">&minus;</button>
+            <input type="number" name="country" min="0" max="6" value="0" inputmode="numeric" aria-label="Wren Street country loaves">
+            <button type="button" data-step="1" aria-label="One more">+</button>
+          </div>
+        </li>
+        <li class="loaf" data-price="7.20">
+          <div class="loaf-text">
+            <h3>Dark rye with caraway</h3>
+            <p>Danish-style, dense and sour, sliced thin it keeps a week. Baked in tins. 1kg.</p>
+            <p class="left"><span>9</span> left</p>
+          </div>
+          <span class="price">£7.20</span>
+          <div class="qty" role="group" aria-label="Quantity of dark rye">
+            <button type="button" data-step="-1" aria-label="One fewer">&minus;</button>
+            <input type="number" name="rye" min="0" max="6" value="0" inputmode="numeric" aria-label="Dark rye loaves">
+            <button type="button" data-step="1" aria-label="One more">+</button>
+          </div>
+        </li>
+        <li class="loaf" data-price="6.90">
+          <div class="loaf-text">
+            <h3>Seeded spelt</h3>
+            <p>Sunflower, pumpkin, linseed and toasted sesame, soaked overnight. Nutty, good for toast. 800g.</p>
+            <p class="left"><span>14</span> left</p>
+          </div>
+          <span class="price">£6.90</span>
+          <div class="qty" role="group" aria-label="Quantity of seeded spelt">
+            <button type="button" data-step="-1" aria-label="One fewer">&minus;</button>
+            <input type="number" name="spelt" min="0" max="6" value="0" inputmode="numeric" aria-label="Seeded spelt loaves">
+            <button type="button" data-step="1" aria-label="One more">+</button>
+          </div>
+        </li>
+        <li class="loaf" data-price="4.80">
+          <div class="loaf-text">
+            <h3>Olive &amp; rosemary fougasse</h3>
+            <p>Saturday only. Kalamata olives, rosemary from the yard, plenty of oil. Tear and share.</p>
+            <p class="left low"><span>5</span> left</p>
+          </div>
+          <span class="price">£4.80</span>
+          <div class="qty" role="group" aria-label="Quantity of fougasse">
+            <button type="button" data-step="-1" aria-label="One fewer">&minus;</button>
+            <input type="number" name="fougasse" min="0" max="5" value="0" inputmode="numeric" aria-label="Fougasse">
+            <button type="button" data-step="1" aria-label="One more">+</button>
+          </div>
+        </li>
+        <li class="loaf" data-price="9.00">
+          <div class="loaf-text">
+            <h3>Cardamom buns, box of four</h3>
+            <p>Swedish knots with crushed cardamom and pearl sugar. The thing people queue for.</p>
+            <p class="left"><span>18</span> left</p>
+          </div>
+          <span class="price">£9.00</span>
+          <div class="qty" role="group" aria-label="Quantity of cardamom bun boxes">
+            <button type="button" data-step="-1" aria-label="One fewer">&minus;</button>
+            <input type="number" name="buns" min="0" max="6" value="0" inputmode="numeric" aria-label="Boxes of cardamom buns">
+            <button type="button" data-step="1" aria-label="One more">+</button>
+          </div>
+        </li>
+      </ol>
+
+      <div class="checkout">
+        <fieldset class="pickup">
+          <legend>When will you collect?</legend>
+          <label><input type="radio" name="slot" value="sat-early" required> <span><b>Sat</b> 8 to 10am</span></label>
+          <label><input type="radio" name="slot" value="sat-late"> <span><b>Sat</b> 10am to 1pm</span></label>
+          <label><input type="radio" name="slot" value="sun"> <span><b>Sun</b> 9am to 12pm</span></label>
+        </fieldset>
+
+        <div class="fields">
+          <label>Name for the bag
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>Mobile, for a text if anything changes
+            <input type="tel" name="phone" autocomplete="tel" required>
+          </label>
+        </div>
+
+        <div class="total-row">
+          <p class="total" aria-live="polite">Total <output id="total">£0.00</output> <span>pay when you collect, card or cash</span></p>
+          <button type="submit" class="go">Reserve my bread</button>
+        </div>
+        <p id="msg" class="msg" role="status"></p>
+      </div>
+    </form>
+  </section>
+
+  <section id="how" class="how" aria-labelledby="how-title">
+    <h2 id="how-title">How the week goes</h2>
+    <dl class="week">
+      <div><dt>Mon to Thu</dt><dd>Pre-orders open. The board above updates as loaves are taken.</dd></div>
+      <div><dt>Thu 8pm</dt><dd>We close orders and weigh out flour for exactly that many, plus a few for walk-ins.</dd></div>
+      <div><dt>Fri</dt><dd>Doughs are shaped and rest overnight in the cold room. You get a text with your slot.</dd></div>
+      <div><dt>Sat &amp; Sun</dt><dd>Collect from the side hatch. Your bag is on the shelf under your name, still warm if you come early.</dd></div>
+    </dl>
+    <p class="aside">Can't make it after all? Text us by Friday noon and we will pass your loaf to the walk-in queue, no charge.</p>
+  </section>
+</main>
+
+<footer id="visit" class="foot">
+  <div>
+    <h2>Wren Street Bakehouse</h2>
+    <p>14 Wren Street, Walthamstow, London E17 4QP<br>Side hatch on Aubrey Lane, by the green door.</p>
+  </div>
+  <div>
+    <p><b>Sat</b> 8am to 1pm, or until sold out<br><b>Sun</b> 9am to 12pm</p>
+    <p><a href="tel:+442079460318">020 7946 0318</a> &middot; <a href="mailto:bread@wrenstreet.co.uk">bread@wrenstreet.co.uk</a></p>
+  </div>
+  <p class="small">Allergens: all bread contains gluten. Spelt contains sesame. Buns contain milk and egg. Ask us anything.</p>
+</footer>
+
+<script>
+const form = document.getElementById('order');
+const totalEl = document.getElementById('total');
+const msg = document.getElementById('msg');
+const gbp = n => '£' + n.toFixed(2);
+
+function update() {
+  let sum = 0;
+  form.querySelectorAll('.loaf').forEach(li => {
+    const input = li.querySelector('input');
+    const n = Math.max(0, Math.min(+input.max, parseInt(input.value, 10) || 0));
+    input.value = n;
+    li.classList.toggle('picked', n > 0);
+    sum += n * +li.dataset.price;
+  });
+  totalEl.textContent = gbp(sum);
+  return sum;
+}
+
+form.addEventListener('click', e => {
+  const b = e.target.closest('[data-step]');
+  if (!b) return;
+  const input = b.parentElement.querySelector('input');
+  input.value = (parseInt(input.value, 10) || 0) + +b.dataset.step;
+  update();
+});
+form.addEventListener('input', update);
+
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const sum = update();
+  const missing = [...form.querySelectorAll('[required]')].find(el => el.type === 'radio' ? !form.slot.value : !el.value.trim());
+  if (!sum) { msg.textContent = 'Pick at least one loaf first.'; msg.className = 'msg err'; return; }
+  if (missing) { msg.textContent = 'We need a collection time, a name and a mobile number.'; msg.className = 'msg err'; (missing.type === 'radio' ? form.slot[0] : missing).focus(); return; }
+  const slot = form.querySelector('input[name=slot]:checked').nextElementSibling.textContent.trim();
+  msg.textContent = `Done, ${form.name.value.trim()}. ${gbp(sum)} of bread is set aside for ${slot}. We will text you on Friday.`;
+  msg.className = 'msg ok';
+});
+
+// Countdown to next Thursday 20:00 local time.
+(function () {
+  const now = new Date(), t = new Date(now);
+  t.setHours(20, 0, 0, 0);
+  t.setDate(t.getDate() + ((4 - t.getDay() + 7) % 7));
+  if (t <= now) t.setDate(t.getDate() + 7);
+  const h = Math.round((t - now) / 36e5);
+  document.getElementById('countdown').textContent = h < 48 ? `${h} hours to go` : `${Math.floor(h / 24)} days, ${h % 24} hours to go`;
+})();
+</script>
+</body>
+</html>

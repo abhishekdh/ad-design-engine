@@ -1,0 +1,227 @@
+{
+  "score": 11,
+  "band": "Authored",
+  "mode": "product",
+  "outcome": "quality",
+  "blocker": true,
+  "failedGates": [
+    "a11y"
+  ],
+  "missingGates": [],
+  "hits": [
+    {
+      "id": "L13",
+      "count": 2,
+      "location": "styles.css:26, styles.css:27",
+      "note": "100vh on a full-height element; use 100dvh",
+      "severity": 2,
+      "class": "defect"
+    },
+    {
+      "id": "K5",
+      "location": "li:nth-of-type(2) > div > small",
+      "note": "contrast 3.58:1 at 12px, needs 4.5:1 (24 failing elements at 1440)",
+      "severity": 5,
+      "class": "defect",
+      "count": 1
+    },
+    {
+      "id": "K5",
+      "location": "div.ws > div > small",
+      "note": "contrast 3.68:1 at 11px, needs 4.5:1 (24 failing elements at 1440)",
+      "severity": 5,
+      "class": "defect",
+      "count": 1
+    },
+    {
+      "id": "K5",
+      "location": "nav.rail-nav > a:nth-of-type(1) > span.count",
+      "note": "contrast 3.68:1 at 11px, needs 4.5:1 (24 failing elements at 1440)",
+      "severity": 5,
+      "class": "defect",
+      "count": 1
+    },
+    {
+      "id": "K5",
+      "location": "div.app > aside.rail > p.rail-label",
+      "note": "contrast 3.68:1 at 11px, needs 4.5:1 (24 failing elements at 1440)",
+      "severity": 5,
+      "class": "defect",
+      "count": 1
+    },
+    {
+      "id": "K5",
+      "location": "main#main > header.page-head > p.crumb",
+      "note": "contrast 3.68:1 at 12px, needs 4.5:1 (24 failing elements at 1440)",
+      "severity": 5,
+      "class": "defect",
+      "count": 1
+    },
+    {
+      "id": "K2",
+      "location": "a.skip",
+      "note": "target 103x23 at 1440, under 24x24",
+      "severity": 4,
+      "class": "defect",
+      "count": 1
+    },
+    {
+      "id": "K2",
+      "location": "tr:nth-of-type(1) > td:nth-of-type(1) > input",
+      "note": "target 15x15 at 1440, under 24x24",
+      "severity": 4,
+      "class": "defect",
+      "count": 1
+    },
+    {
+      "id": "K2",
+      "location": "tr:nth-of-type(1) > td:nth-of-type(2) > input",
+      "note": "target 15x15 at 1440, under 24x24",
+      "severity": 4,
+      "class": "defect",
+      "count": 1
+    },
+    {
+      "id": "K2",
+      "location": "tr:nth-of-type(1) > td:nth-of-type(3) > input",
+      "note": "target 15x15 at 1440, under 24x24",
+      "severity": 4,
+      "class": "defect",
+      "count": 1
+    },
+    {
+      "id": "K2",
+      "location": "tr:nth-of-type(2) > td:nth-of-type(1) > input",
+      "note": "target 15x15 at 1440, under 24x24",
+      "severity": 4,
+      "class": "defect",
+      "count": 1
+    }
+  ],
+  "notTested": [
+    "T2",
+    "T3",
+    "T7",
+    "T8",
+    "T10",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C10",
+    "C11",
+    "Y1",
+    "Y2",
+    "Y3",
+    "Y6",
+    "Y8",
+    "Y9",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L9",
+    "L11",
+    "M1",
+    "M3",
+    "M5",
+    "M6",
+    "M7",
+    "M8",
+    "M9",
+    "M12",
+    "M13",
+    "M15",
+    "M16",
+    "M17",
+    "K3",
+    "K4",
+    "K6",
+    "K7",
+    "K11",
+    "K12",
+    "A2",
+    "A4",
+    "A6",
+    "A7",
+    "A9"
+  ],
+  "notApplicable": [
+    "T5",
+    "T9",
+    "Y4",
+    "L1",
+    "L2",
+    "L3",
+    "L8",
+    "L10",
+    "L12",
+    "M4",
+    "A1",
+    "A3",
+    "A5",
+    "A8",
+    "A10",
+    "A11",
+    "A12"
+  ],
+  "gates": {
+    "a11y": {
+      "status": "fail",
+      "engine": "axe-core 4.14.1",
+      "coverage": "automated rules only; manual WCAG review still required",
+      "findings": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "count": 23,
+          "location": ".ws > div > small, .rail-label, .crumb",
+          "note": "Elements must meet minimum color contrast ratio thresholds",
+          "help": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI"
+        }
+      ]
+    },
+    "keyboard": {
+      "status": "pass",
+      "reached": 47,
+      "focusable": 49,
+      "findings": []
+    },
+    "runtime": {
+      "status": "pass",
+      "findings": []
+    }
+  },
+  "evidence": {
+    "cls": 0,
+    "animations": [],
+    "dark": "not offered",
+    "reducedMotion": "no looping animation under reduce",
+    "motionFrames": [
+      "./evals/outputs/05-settings/arm-a/evidence/motion-000.png",
+      "./evals/outputs/05-settings/arm-a/evidence/motion-033.png",
+      "./evals/outputs/05-settings/arm-a/evidence/motion-066.png",
+      "./evals/outputs/05-settings/arm-a/evidence/motion-100.png"
+    ]
+  },
+  "rendered": {
+    "yes": true,
+    "viewports": [
+      1440,
+      390,
+      320
+    ],
+    "shots": "./evals/outputs/05-settings/arm-a/evidence"
+  },
+  "directionFaultsNotChecked": [
+    "A6",
+    "A7"
+  ],
+  "registry": "1.3.0",
+  "config": null,
+  "unusedSuppressions": [],
+  "unreadStylesheets": []
+}

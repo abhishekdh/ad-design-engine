@@ -1,11 +1,24 @@
 {
   "name": "slop-score",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Mechanical checks for generated-design signatures in an HTML page",
   "type": "module",
-  "bin": { "slop-score": "bin/slop-score.js" },
-  "engines": { "node": ">=20" },
-  "scripts": { "test": "node --test" },
-  "dependencies": { "playwright": "^1.50.0" },
-  "license": "MIT"
+  "bin": {
+    "slop-score": "bin/slop-score.js",
+    "ad-profile": "bin/ad-profile.js",
+    "ad-tokens": "bin/ad-tokens.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  },
+  "license": "MIT",
+  "optionalDependencies": {
+    "axe-core": "^4.14.1"
+  }
 }

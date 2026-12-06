@@ -1,5 +1,82 @@
 # Changelog
 
+## 1.3.0
+
+Released 2026-12-07.
+
+### One rule registry
+
+- `skills/ad-design-engine/assets/rules.json` is now the canonical list of signatures: ID, severity,
+  modes, class (`defect`, `heuristic`, `direction-fault`) and how it is checked (`static`,
+  `rendered`, `visual`). The CLI reads only this file; its built-in copy and the Markdown table parser
+  are gone.
+- `tools/check-repo.mjs` fails when any row in `anti-slop.md` disagrees with the registry on
+  severity, modes, or direction-fault status.
+
+### CLI outcomes
+
+- Exit codes now separate four outcomes: 0 pass, 1 execution failure, 2 quality failure, 3 incomplete.
+  A run where the browser did not start exits 3 instead of 0, so a static-only run never passes.
+- A severity-5 defect (for example failed contrast) is a quality failure at any total.
+- Hits report how many places they occur. JSON adds `outcome`, `blocker`, `notTested`, and
+  `notApplicable`; `notChecked` is renamed `notTested`.
+- Remote targets: fetches time out after 15 seconds, the page cannot load `file:` URLs, and the
+  scroll pass is capped so infinite-scroll pages cannot hold a run open.
+- New false-positive fixture with deliberate choices the static checks must not flag.
+- In CI the rendered tests fail instead of skipping when no browser is available.
+
+### Release gates and browser evidence
+
+- Three gates run beside the score and block independently of it: `a11y` (axe-core, optional
+  dependency), `keyboard` (Tab walk with focus-visibility check) and `runtime` (exceptions, failed
+  requests, console errors). A gate that did not run makes the result incomplete.
+- `--widths` for any set of viewports, a dark-scheme contrast pass when the page offers dark, a
+  reduced-motion pass that reports animations still looping, cumulative layout shift, an animation
+  inventory, and `--motion` frame capture.
+- Suppressions in `.slopscore.json` require a reason; unused ones are reported. `--baseline` fails only
+  on new findings. Output as `--json`, `--sarif` (2.1.0) or `--github` annotations.
+- Component source: JSX, TSX, Vue, Svelte and Astro files, including utility classes, get the static
+  checks.
+- `ad-profile` inspects a project (stack, tokens, fonts, breakpoints, libraries) and marks each fact
+  verified or inferred. `ad-tokens` checks a `design.tokens.json` against the CSS.
+
+### Skill
+
+- Execution modes FAST, PROFESSIONAL, STUDIO and COMPETITION with budgets; two fix rounds at most.
+- Phase 0 inspects the project and follows a fixed preservation order: reuse, extend, compose, create.
+- 14 context profiles in `assets/profiles.json` (schema in `assets/knowledge.schema.json`), each with
+  applicability, exclusions, confidence and verification; the agent abstains when none fits.
+- COMPETITION mode: three concept boards that must differ in structure, a difference test, judging.
+- `references/excellence.md`: a positive design score from eight weighted criteria, kept separate
+  from the slop score, plus release gates.
+- `agents/design-critic.md`: an independent critic that receives only the evidence.
+- `references/motion.md`: choosing the motion technology, a motion specification, and how motion is
+  verified from frames rather than stills.
+- Optional `design.tokens.json` beside `DESIGN.md`, scoped locks for monorepos, project-scoped design
+  memory.
+- Autonomous runs record Gate 1 as delegated instead of waiting, only when the user delegated.
+
+### Claude Code plugin
+
+- Commands `/ad-design-engine:verify`, `:score`, `:critique`, `:concepts`, `:profile`, `:tokens`,
+  `:doctor`.
+- An advisory PostToolUse hook runs the static checks after edits to UI files in projects with a
+  `DESIGN.md`, reports each finding once, and blocks only with `AD_DESIGN_STRICT=1`.
+
+### Documentation and evidence
+
+- `docs/ARCHITECTURE.md`, `docs/CAPABILITY-MATRIX.md`, `docs/BENCHMARK-PROTOCOL.md`,
+  `docs/BENCHMARK-RESULTS.md`, `docs/ROADMAP.md`, `docs/MIGRATION.md`, `THIRD-PARTY-NOTICES.md`.
+- Benchmark pilot: three held-out briefs, three anonymized arms, raw outputs in `evals/outputs/`.
+
+### Fixes
+
+- `SKILL.md` frontmatter follows the Agent Skills specification: `version` moved under `metadata`.
+- Phase 4 asked for a 1280 screenshot while the first-screen check, the report and the CLI use
+  1440x900. Now 1440x900 everywhere.
+- `evals/score-all.mjs` wrote over `results.md`, which holds hand-written judgments. It now writes
+  `results-mechanical.md`.
+
 ## 1.2.0
 
 ### The detector now scores what is visible

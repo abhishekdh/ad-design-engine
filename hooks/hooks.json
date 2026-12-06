@@ -1,0 +1,11 @@
+{
+  "description": "Advisory design checks after UI edits. Runs only in projects that have a DESIGN.md or set AD_DESIGN_HOOK=1. Static checks only, no browser. Blocking requires AD_DESIGN_STRICT=1.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scan-edit.mjs\"", "timeout": 15 }]
+      }
+    ]
+  }
+}

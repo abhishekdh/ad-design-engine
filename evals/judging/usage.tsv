@@ -1,0 +1,10 @@
+brief	arm	tokens	tool_uses	duration_ms
+04-ops-dashboard	arm-a	200191	6	96493
+03-bakery	arm-a	204902	5	112667
+05-settings	arm-a	207132	5	120177
+04-ops-dashboard	arm-b	208498	10	136628
+05-settings	arm-b	210822	8	152861
+03-bakery	arm-b	217373	15	199282
+04-ops-dashboard	arm-c	251203	23	422708
+05-settings	arm-c	253162	17	417268
+03-bakery	arm-c	271992	24	546266

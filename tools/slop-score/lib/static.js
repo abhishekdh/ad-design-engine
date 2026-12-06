@@ -9,7 +9,7 @@ const attr = (tag, name) => tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)
 
 async function read(u) {
   if (u.protocol === 'file:') return readFile(u, 'utf8');
-  const res = await fetch(u);
+  const res = await fetch(u, { signal: AbortSignal.timeout(15000), redirect: 'follow' });
   if (!res.ok) throw new Error(`${u.href}: HTTP ${res.status}`);
   return res.text();
 }
@@ -133,7 +133,7 @@ const SCALE0 = /scale(?:3d)?\(\s*0(?:\.0*)?\s*(?:,\s*0(?:\.0*)?\s*)*\)|\bscale\s
 
 export function staticChecks(doc) {
   const hits = [];
-  const add = (id, locs, note) => locs.length && hits.push({ id, location: locs.slice(0, 3).join(', ') + (locs.length > 3 ? ` (+${locs.length - 3})` : ''), note });
+  const add = (id, locs, note) => locs.length && hits.push({ id, count: locs.length, location: locs.slice(0, 3).join(', ') + (locs.length > 3 ? ` (+${locs.length - 3})` : ''), note });
   const at = idx => `${doc.name}:${lineAt(doc.html, idx)}`;
   const { html } = doc;
 
