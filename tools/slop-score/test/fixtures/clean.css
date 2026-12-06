@@ -1,0 +1,11 @@
+:root { --ink: #1a1a1a; --paper: #fafaf7; }
+body { color: var(--ink); background: var(--paper); font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); }
+.hero { min-height: 100vh; min-height: 100dvh; background: linear-gradient(180deg, #fafaf7, #eee8dc); }
+a:focus { outline: none; }
+a:focus-visible { outline: 2px solid #b52a22; outline-offset: 2px; }
+.card { transition: transform .2s ease, opacity .2s ease; z-index: 1; }
+@media (hover: hover) { .card:hover { transform: translateY(-2px); } }
+.nav { z-index: 10; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; } }
+.reveal { animation: rise .4s ease-out; }
+@media (prefers-reduced-motion: reduce) { .reveal { animation: none; } }

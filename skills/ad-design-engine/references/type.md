@@ -261,9 +261,32 @@ At `VISUAL_DENSITY` 8 and above, put numeric values in the monospace face outrig
   font-family: "Display";
   src: url("/fonts/display.woff2") format("woff2-variations");
   font-weight: 300 800;
+  font-stretch: 62% 100%;
   font-display: swap;
 }
 ```
+
+**Set width with `font-stretch`, not `font-variation-settings`.** `font-stretch: 62%` maps to the
+`wdth` axis, inherits normally, and keeps working in the fallback face. `font-variation-settings`
+overrides every axis at once, so setting `"wdth" 62` on a heading silently resets the weight that
+`font-weight` set.
+
+**Give `swap` a fallback that matches the font's metrics.** Without one, the page reflows when the web
+font arrives: headlines change width, lines rewrap, and layout shift spikes. Build the fallback from a
+local face and correct its size:
+
+```css
+@font-face {
+  font-family: "Display Fallback";
+  src: local("Arial Narrow"), local("Roboto Condensed"), local("Arial");
+  size-adjust: 96%;
+}
+:root { --font-display: "Display", "Display Fallback", sans-serif; }
+```
+
+Pick the local face from the same width class (condensed with condensed), then tune `size-adjust`
+until a headline wraps the same way in both faces. `ascent-override` and `descent-override` fix
+vertical jumps if the line height shifts too.
 
 ---
 

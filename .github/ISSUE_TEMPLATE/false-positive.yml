@@ -1,0 +1,16 @@
+name: False positive
+description: A signature fired on a deliberate, argued choice
+labels: [detector, false-positive]
+body:
+  - type: input
+    id: id
+    attributes: { label: Signature ID, placeholder: L1 }
+    validations: { required: true }
+  - type: dropdown
+    id: mode
+    attributes: { label: Mode, options: [MARKETING, PRODUCT] }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why the pattern is correct here }
+    validations: { required: true }

@@ -131,6 +131,30 @@ Breakpoints, when a media query is right: `640 / 768 / 1024 / 1280 / 1536`. Test
 .shell { max-width: 87.5rem; margin-inline: auto; padding-inline: var(--space-6); }
 ```
 
+### 320px, the three things that break
+
+1. **A table with a `min-width`.** It forces the whole page to scroll sideways. Below about 560px,
+   stack it instead: each row becomes a grid, the row label spans the full width, and the values sit
+   side by side beneath it.
+
+   ```css
+   @media (max-width: 560px) {
+     table, thead, tbody { display: block; }
+     tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--space-3); }
+     thead th:first-child { display: none; }
+     tbody th { grid-column: 1 / -1; }
+   }
+   ```
+
+2. **A nav that wraps.** Two-word links break onto two lines and the header doubles in height. Move
+   the nav to its own row (`order: 3; flex-basis: 100%`) and give it `white-space: nowrap` with
+   `overflow-x: auto`, at a smaller step if it still does not fit.
+3. **Something pinned to a corner.** An absolutely positioned stamp, badge, or label that sat clear
+   at desktop width lands on top of content at 320. Reserve the space with padding on the container.
+
+Measure overflow, do not eyeball it: `document.documentElement.scrollWidth > innerWidth` must be
+false at 320.
+
 Use `min-height: 100dvh`, never `100vh`. On mobile browsers `vh` is computed against the viewport
 *without* the retracting chrome, so a `100vh` hero is taller than the visible screen and its bottom
 content is cut off on load. `dvh` tracks the actual visible area.
@@ -276,8 +300,11 @@ phase 1.
 Three named layers, in `DESIGN.md`, and nothing outside them.
 
 ```css
-:root { --z-raised: 10; --z-overlay: 100; --z-grain: 1000; }
+:root { --z-raised: 10; --z-overlay: 100; --z-top: 1000; }
 ```
+
+`--z-top` holds the skip link and, only if one exists, a fixed texture overlay. Texture is usually
+better in the background, see `marketing-mode.md`.
 
 A `z-index: 9999` is a stacking-context bug being outrun rather than fixed.
 

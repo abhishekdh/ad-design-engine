@@ -1,0 +1,19 @@
+name: Missed default
+description: The skill passed a build that still looks generated
+labels: [detector, missed-default]
+body:
+  - type: textarea
+    id: brief
+    attributes: { label: Brief, description: The exact prompt given to the agent }
+    validations: { required: true }
+  - type: textarea
+    id: shots
+    attributes: { label: Screenshots, description: 1440x900 first screen and a 320 wide full page }
+    validations: { required: true }
+  - type: input
+    id: score
+    attributes: { label: Reported score and band, placeholder: "8 / 100, Authored" }
+  - type: textarea
+    id: signature
+    attributes: { label: Proposed signature, description: "What it detects, severity 1-5, modes (MARKETING, PRODUCT, both)" }
+    validations: { required: true }

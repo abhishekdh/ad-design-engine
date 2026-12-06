@@ -1,0 +1,19 @@
+{
+  "name": "ad-design-engine",
+  "owner": { "name": "abhishekdh" },
+  "metadata": {
+    "description": "Design direction, token systems, and a scored quality gate for UI built by AI coding agents.",
+    "version": "1.2.0"
+  },
+  "plugins": [
+    {
+      "name": "ad-design-engine",
+      "source": "./",
+      "description": "A design process with gates: direction before code, a locked DESIGN.md, and a scored pre-flight that catches generated-design defaults before they ship.",
+      "version": "1.2.0",
+      "author": { "name": "abhishekdh" },
+      "category": "design",
+      "keywords": ["design", "ui", "ux", "accessibility", "design-review"]
+    }
+  ]
+}

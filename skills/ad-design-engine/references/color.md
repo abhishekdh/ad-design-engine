@@ -149,6 +149,14 @@ Two failures happen constantly and both are invisible until measured:
    change the lightness, do not shrink the text.
 2. **Placeholder and muted text.** `opacity: 0.5` on body text lands near 2.5:1. Muted text needs
    its own token that was checked, not an opacity applied to a token that passed.
+3. **`contrast-color()` is not a contrast check.** It returns black or white, whichever contrasts
+   more with the input. For a mid-tone fill, neither may reach 4.5:1, and the function still picks
+   one. Use it only on fills that are clearly light or clearly dark, and measure the result anyway.
+4. **The dark-mode brand under white text.** A brand is usually lightened for dark mode so it reads
+   on a dark surface. That lighter value then fails as a button fill: white on it drops below 4.5:1.
+   Split the token. `--color-brand` lightens per mode for lines, links, and marks;
+   `--color-action` holds the deeper value in both modes for fills that carry text. Measure both
+   modes, not one.
 
 ---
 
@@ -231,6 +239,10 @@ in `anti-slop.md`.
 So the palette also has a floor. **One of these three has to be true**, and `DESIGN.md` has to say
 which one:
 
+The floor has to be met **in the first screen**. A committed hue that only appears in a band at the
+bottom of the page, or a material that only appears in section five, does not count: the visitor
+decides what the page is before they scroll.
+
 1. **A committed hue.** At least one surface, fill, or field carries chroma **0.10 or higher** at a
    size someone notices across the room. Not a 14px label, not a hairline, not one badge.
 2. **A committed lightness.** The page is decisively dark or decisively light and the palette is built
@@ -263,3 +275,23 @@ Once `DESIGN.md` records the palette:
 - **Never encode meaning in color alone.** Every state also carries text, an icon, a border, or a
   position change. Color-only state is invisible to a meaningful share of users and to anyone on a
   bad screen in sunlight.
+
+### Exporting the palette
+
+When the tokens have to leave CSS (a design tool, a native app, another team), export them in the
+Design Tokens Community Group format (2025.10) rather than a bespoke JSON. Color tokens keep their
+OKLCH components, and the semantic layer is aliases into the primitive one:
+
+```json
+{
+  "color": {
+    "magenta-500": { "$type": "color",
+      "$value": { "colorSpace": "oklch", "components": [0.58, 0.24, 356] } },
+    "brand": { "$type": "color", "$value": "{color.magenta-500}",
+      "$description": "Fiber line, primary action. Nothing else." }
+  }
+}
+```
+
+The `$description` carries the "where it is allowed to appear" column from `DESIGN.md`, so the rule
+travels with the value.

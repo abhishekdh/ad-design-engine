@@ -156,7 +156,34 @@ Covered in `layout.md`. Summary: `container-type: inline-size` on the wrapper,
 
 ## Scroll-driven animation and view transitions
 
-Covered in `motion.md`.
+Mechanics are in `motion.md`. Two platform rules:
+
+**Gate scroll timelines with `@supports`, and make the unsupported state the finished state.**
+
+```css
+.stamp { opacity: 1; }                              /* end state, for every browser */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp { animation: stamp linear both; animation-timeline: view(); }
+  }
+}
+```
+
+A browser without scroll timelines then shows the result instead of an element stuck at its first
+keyframe, which is invisible.
+
+**Name the timeline when several parts belong to one object.** `view()` gives each element its own
+timeline, so parts of one sequence drift apart as their heights differ. A named timeline on the
+parent times every child against the parent's visibility:
+
+```css
+.invoice { view-timeline: --bill block; }
+.invoice .line   { animation-timeline: --bill; animation-range: cover 44% cover 49%; }
+.invoice .stamp  { animation-timeline: --bill; animation-range: cover 67% cover 71%; }
+```
+
+Ranges against the parent are viewport-independent. Offsets in `vh` or pixels are not: a sequence
+tuned on a laptop finishes off-screen on a tall phone.
 
 ---
 
@@ -167,7 +194,123 @@ h1, h2, h3   { text-wrap: balance; }
 p            { text-wrap: pretty; }
 textarea     { field-sizing: content; }
 :root        { interpolate-size: allow-keywords; }
+.btn         { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 ```
+
+`touch-action: manipulation` removes the double-tap-to-zoom wait on a control, so a tap registers
+immediately. Removing the tap highlight is only acceptable because the control already has its own
+`:active` state.
+
+---
+
+## Forms
+
+```css
+label:has(:user-invalid) .err { display: block; }
+input:user-invalid { border-color: var(--color-danger); }
+
+input[type="file"]::file-selector-button {
+  font: inherit; padding: var(--space-1) var(--space-3);
+  border: 2px solid currentColor; border-radius: var(--radius-control);
+  background: var(--color-surface); color: var(--color-text); cursor: pointer;
+}
+```
+
+- `:user-invalid` matches only after the person has edited the field or tried to submit. `:invalid`
+  marks an empty required field red the moment the page loads, which reads as an accusation.
+- The file picker's button is part of the form's visual language. Leaving it unstyled puts one
+  browser-grey control inside an otherwise designed form.
+- **The browser's own validation bubble will sit on top of your error messages.** If the form shows
+  its own errors, add `novalidate` to the form and stop the submit yourself:
+
+  ```js
+  form.addEventListener("submit", (e) => {
+    if (!form.checkValidity()) { e.preventDefault(); form.querySelector(":invalid")?.focus(); }
+  });
+  ```
+
+  Without JavaScript the native bubble is the error message, so keep it and drop the custom ones.
+  Never ship both.
+
+---
+
+## Newer features, as progressive enhancement
+
+Each of these improves a build where it is supported and must leave a correct result where it is not.
+Write the fallback first, then the enhancement. Check current support before making any of them carry
+the design.
+
+**Customizable `<select>`.** The native select is the last form control that would not take the
+design. Opting in removes the OS styling from the control and its picker:
+
+```css
+select, ::picker(select) { appearance: base-select; }
+::picker(select) { border: 2px solid var(--color-text); border-radius: var(--radius-control); }
+option::checkmark { color: var(--color-brand); }
+```
+
+A `<button><selectedcontent></selectedcontent></button>` as the select's first child lets the closed
+state mirror rich option content. Unsupported browsers render the ordinary select, which is the right
+fallback.
+
+**`text-box-trim` for display type.** Every line box carries space above the cap height and below the
+baseline, which is why a large headline never sits flush with the edge it is aligned to.
+
+```css
+.hero-h { text-box: trim-both cap alphabetic; }
+```
+
+The headline's top edge then lands on its cap height, so it aligns optically with an image or a rule
+next to it. Without support the type keeps its usual leading; nothing breaks.
+
+**`corner-shape`.** Changes what a radius draws, not how large it is: `squircle` gives the continuous
+corner of a physical object, `bevel` a cut corner, `notch` a ticket edge. A mechanic that can carry
+an identity on its own. It is a decision for `DESIGN.md`, not an effect, and the fallback is the plain
+radius.
+
+```css
+.card { border-radius: 1.5rem; corner-shape: squircle; }
+```
+
+**Scroll-state container queries.** Style a sticky header only when it is actually stuck, without a
+scroll listener:
+
+```css
+.site-header { position: sticky; top: 0; container-type: scroll-state; }
+@container scroll-state(stuck: top) {
+  .site-header > * { border-bottom-color: var(--color-border); }
+}
+```
+
+`scroll-state(snapped: x)` does the same for the item a carousel has snapped to.
+
+**View transition types.** One page can carry different transitions for different moves (forward,
+back, open a detail) and select between them with `:active-view-transition-type(forwards)`. Name the
+types in `DESIGN.md` with the motion budget.
+
+**`<dialog closedby>`.** `closedby="any"` gives light dismiss (Esc or a click outside),
+`closerequest` allows Esc only, `none` requires the dialog's own button. Choose it per dialog: a
+destructive confirmation is `none`, an info sheet is `any`.
+
+**`reading-flow`.** A grid or flex layout reordered with `order` or dense placement separates the
+visual order from the tab order, and keyboard users jump around the page. `reading-flow: grid-rows`
+or `flex-visual` makes focus follow what the eye sees. Until it is supported everywhere, the rule
+stands: do not reorder interactive content visually.
+
+---
+
+## Specificity traps
+
+A media query adds no specificity. When a mobile override sits **above** the base rule in the file,
+the base rule wins and the override silently does nothing:
+
+```css
+@media (max-width: 900px) { .invoice { padding-bottom: 10rem; } }   /* loses */
+.invoice { padding: var(--s-4) var(--s-4) var(--s-8); }              /* wins, it comes later */
+```
+
+Put base rules first and overrides after, or raise the override (`.hero .invoice`). When a fix
+"does nothing", check the computed value in the browser before changing the number again.
 
 ---
 
@@ -271,3 +414,6 @@ truth, which is the whole point.
 
 The three things that actually cause failures here: images without `width` and `height` (shift),
 fonts without `font-display: swap` (paint), and animating a layout property (interaction).
+
+A fourth, easy to miss: a full-viewport fixed layer with `mix-blend-mode` or `backdrop-filter`. It
+repaints on every scroll frame. See the texture note in `marketing-mode.md`.

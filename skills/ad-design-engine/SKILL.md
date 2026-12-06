@@ -8,7 +8,7 @@ description: >
   auditing existing UI for generic-AI tells. Covers expressive/marketing and product-UI modes,
   current CSS platform features (OKLCH, container queries, anchor positioning, scroll-driven
   animation, CSS-first utility framework theming), and WCAG 2.2 AA.
-version: 1.1.0
+version: 1.2.0
 license: MIT
 ---
 
@@ -233,7 +233,7 @@ If the environment cannot render, you may still score, but you must report `Rend
 the band **provisional**. You may not write the word "done", "ship", or "Authored" against an
 unrendered build. A design skill that signs off without seeing the design has no way to fail.
 
-### Four checks the score does not cover
+### Five checks the score does not cover
 
 Run these before the scored pass. Each one is pass/fail and each one has killed a build that scored
 well.
@@ -249,13 +249,29 @@ well.
    the score is measuring a well-executed nothing.
 4. **Subject check.** Delete every element that refers to how the page was built. If what remains
    cannot do the phase 0 job, the page is about its own construction, which is `A5`.
+5. **First-screen check.** Open the 1440x900 screenshot, not the source. Describe it in one sentence
+   the way a stranger would. If the sentence is "a headline and a form on a plain background", the
+   page has no design yet, whatever the score says: that is a direction fault and returns to phase 1.
+   Then answer, pointing at the image:
+   - Is the named bold moment visible in this screenshot? If not, that is `A10`.
+   - Roughly how much of it is empty? Half or more, with no argued reason in `DESIGN.md`, is `A11`.
+   - Which element here does not come from type and rules: an image, illustration, diagram, data
+     visual, texture? None is `A8`.
+
+### Score from the image
+
+Walk the detector with the screenshots open, and score what is visible. Source code tells you what was
+intended; the image tells you what shipped. The `A` block in particular can only be scored from the
+image. A signature you hesitate on counts, and a score of 20 or below has to survive the one-sentence
+description in check 5. If it does not, the detector is missing a row: add it to `anti-slop.md`.
 
 ### Then state the score
 
 > Slop score: `<n>`/100 - band `<name>`. Rendered: `<yes | no, provisional>`.
 > Dials: declared `<v/m/d>`, realized `<v/m/d>`.
 > Findings: `<file:line - signature>` ...
-> Direction faults: `<A5 | A6 | A7 | none>`.
+> Direction faults: `<A5 | A6 | A7 | A10 | none>`.
+> First screen: `<the one-sentence description of the 1440x900 screenshot>`.
 > Accessibility: `<pass, or the failing criteria>`.
 
 | Score | Band | Action |
@@ -265,8 +281,9 @@ well.
 | 41-65 | Generated | Return to phase 1. The direction is the problem, not the execution |
 | 66+ | Template | Discard, restart at phase 0 |
 
-**Any direction fault overrides the band.** `A5`, `A6`, or `A7` present returns the work to phase 1
-even at a score of 4. Those three say the wrong thing was built well.
+**Any direction fault overrides the band.** `A5`, `A6`, `A7`, or `A10` present, or a failed
+first-screen description, returns the work to phase 1 even at a score of 4. Those say the wrong thing
+was built well.
 
 **Gate 3.** Never report done without the score.
 
@@ -341,7 +358,9 @@ These thoughts mean stop.
 | "This one value doesn't need to go in the lock" | That is the first of thirty |
 | "It looks good, no need to score it" | "Looks good" is the exact feeling generic output produces. Score it |
 | "The score is 48 but the execution is solid" | 41+ means the direction is wrong. Execution cannot save it |
-| "It scored 3, so it's good" | It scored 3 because you removed things. Run the four checks. A blank page scores 0 |
+| "It scored 3, so it's good" | It scored 3 because you removed things. Run the five checks. A blank page scores 0 |
+| "The bold moment is in the plan, so it's in the page" | Open the 1440x900 screenshot and point at it. If you have to scroll to find it, it is `A10` |
+| "I scored it from the code, the code is clean" | The `A` block is visible only in the image. Score from the screenshot |
 | "I can't render it, I'll score the source" | Then say `Rendered: no` and call the band provisional. Never "Authored" |
 | "Grayscale and hairlines is restrained, not generic" | It is the current default. `A1`, `A2`, `A3`. Restraint has to be paid for somewhere |
 | "The dials were a phase 1 thing" | Then they were decoration. Measure the realized value and compare, `A7` |

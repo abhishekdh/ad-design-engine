@@ -29,8 +29,8 @@ signature is present, count it.
 
 ### Direction faults override the band
 
-`A5`, `A6`, and `A7` are not detail defects. Each one means the direction or the content is wrong,
-and no amount of execution fixes it. **Any of the three present returns the work to phase 1
+`A5`, `A6`, `A7`, and `A10` are not detail defects. Each one means the direction or the content is wrong,
+and no amount of execution fixes it. **Any of the four present returns the work to phase 1
 regardless of the total.** A low score with a direction fault in it is the most misleading output
 this detector can produce, because everything the number measures is genuinely fine.
 
@@ -138,6 +138,14 @@ does not apply to code comments or to this documentation.
 | M7 | Bounce or spring easing on a product control | 3 | PRODUCT |
 | M8 | Motion described in the plan but not present in the build | **5** | both |
 | M9 | Symmetric easing on an entrance | 2 | both |
+| M10 | An entrance that starts from `scale(0)` | 3 | both |
+| M11 | `transition: all` | 2 | both |
+| M12 | Stagger in equal steps, or a group stagger over 500ms total | 2 | both |
+| M13 | One element both scrubbed by scroll and triggered by a threshold | 3 | both |
+| M14 | Hover motion with no `(hover: hover)` gate, so touch screens keep it stuck on | 2 | both |
+| M15 | A node or endpoint that appears before the line leading to it has arrived | 3 | both |
+| M16 | Ease-in on an entrance, or easing on a scroll-scrubbed value | 2 | both |
+| M17 | An error shake that repeats, does not decay, or runs under reduced motion | 3 | both |
 
 ---
 
@@ -181,6 +189,15 @@ Restraint chosen to avoid being caught is not restraint, it is abstention.
 | A7 | Realized dials deviate from the declared dials by 2 or more on any axis | **5** | both |
 | A8 | Nothing on the page has a source other than the stylesheet: no image, illustration, texture, data visual, or found material | 3 | MARKETING |
 | A9 | Technical notation as decoration: codes, IDs, severities, or ratios displayed with no system behind them | 3 | both |
+| A10 | The bold moment named in `DESIGN.md` is not visible in the first 1440x900 screen, or is too small to notice there | 4 | MARKETING |
+| A11 | Half or more of the first screen is empty, with no image, visual, or argued reason holding the space | 3 | MARKETING |
+| A12 | Every section is a heading over text or a list: no section carries a number, image, diagram, or other non-text element | 4 | MARKETING |
+
+**On A10-A12.** These three were added after a build scored 5 and was, by any honest look, a
+wireframe: a two-weight headline and a form on a near-white page, then four sections of text with
+hairlines, a magenta band at the very bottom. Every individual choice defended itself and the detector
+had no row for the whole. The bold moment existed in the plan and in the CSS, below the fold, at a
+size nobody would notice. Score these from the screenshot, never from the plan.
 
 **On A2.** Monospace earns its place where character alignment carries meaning: values, IDs, paths,
 tabular figures, code. Used on an eyebrow or a caption it is costume, and it is currently the fastest

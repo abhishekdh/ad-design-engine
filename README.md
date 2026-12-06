@@ -9,20 +9,48 @@ Direction before code. A gate before the build. A score before it ships.
 
 <br>
 
-![version](https://img.shields.io/badge/version-1.1.0-000000?style=for-the-badge)
+![version](https://img.shields.io/badge/version-1.2.0-000000?style=for-the-badge)
 ![license](https://img.shields.io/badge/license-MIT-000000?style=for-the-badge)
 ![modes](https://img.shields.io/badge/modes-marketing_·_product-000000?style=for-the-badge)
 ![baseline](https://img.shields.io/badge/CSS-2026_baseline-000000?style=for-the-badge)
 ![a11y](https://img.shields.io/badge/WCAG-2.2_AA-000000?style=for-the-badge)
+![signatures](https://img.shields.io/badge/signatures-84-000000?style=for-the-badge)
+![faults](https://img.shields.io/badge/direction_faults-4-000000?style=for-the-badge)
+
+**Install in Claude Code:**
+
+```
+/plugin marketplace add abhishekdh/ad-design-engine
+/plugin install ad-design-engine@ad-design-engine
+```
+
+Codex, Cursor, Copilot and other agents: see [docs/INSTALL.md](docs/INSTALL.md).
 
 </div>
+
+### Same brief, before and after the detector learned to look
+
+| Scored 5, "ship it" by the old version | Rebuilt under 1.2 |
+| --- | --- |
+| A headline and a form on a near-white page. Every choice defensible, the whole a wireframe. | The subject's own material as the page: a street section where the fiber runs into the building, drawn on load and again, step by step, on scroll. |
+
+The left page is why version 1.2 exists. The skill now describes its own first screen the way a
+stranger would, and a wireframe fails that test no matter how low it scores.
+
+### What makes it different
+
+Most design skills are catalogues: palettes, font pairs, component lists. This one is a **gate**.
+It refuses to write code before a direction is approved, locks that direction in a `DESIGN.md`, and
+will not call a build finished until it has rendered it, scored it, and described what a visitor
+actually sees. Use it alone or on top of a catalogue skill: the catalogue suggests, this decides
+whether the result ships.
 
 **ad-design-engine** is a self-contained skill for AI coding agents that turns UI work into a
 process with checkpoints: classify the mode, commit to a design direction, then build against a
 locked spec and score the result. It covers OKLCH-first design tokens, the current CSS platform
 baseline (container queries, `@scope`, anchor positioning, scroll-driven animation, view
 transitions), WCAG 2.2 AA as hard numbers rather than intentions, and a scored detector for the
-seventy-odd signatures that make generated design recognizable. Two modes, expressive marketing
+eighty-odd signatures that make generated design recognizable. Two modes, expressive marketing
 pages and dense product UI, because a landing page and a data table are not the same problem.
 
 <br>
@@ -110,7 +138,7 @@ page nobody remembers. The mode router picks first; ambiguity resolves to PRODUC
 
 ## The detector
 
-Every phase ends in a number, not an adjective. 73 signatures, each with a severity of 1-5 and a
+Every phase ends in a number, not an adjective. 84 signatures, each with a severity of 1-5 and a
 mode it applies in.
 
 ```
@@ -135,13 +163,16 @@ cannot be fixed or verified as fixed.
 ### A low score is not a finished design
 
 The detector measures the absence of known defaults, and absence is necessary rather than sufficient.
-A blank page scores zero. So three of the signatures are **direction faults** that return the work to
+A blank page scores zero. So four of the signatures are **direction faults** that return the work to
 phase 1 no matter how low the total is: a page that is about its own construction, a deliverable still
-carrying placeholders, and a build whose realized dials drifted 2 or more from the ones it declared.
+carrying placeholders, a build whose realized dials drifted 2 or more from the ones it declared, and a
+bold moment that is not visible in the first screen.
 
-Phase 4 also runs four unscored pass/fail checks before the scored pass: render the build and look at
-it, measure the realized dials against the declared ones, confirm a visitor can still do the job named
-in phase 0, and name three elements a direct competitor's page could not contain. Each one has failed
+Phase 4 also runs five unscored pass/fail checks before the scored pass: measure the realized dials
+against the declared ones, confirm a visitor can still do the job named in phase 0, name three elements
+a direct competitor's page could not contain, delete the meta and see what is left, and describe the
+first 1440x900 screenshot in one sentence the way a stranger would. Scoring happens with the
+screenshots open, not the source. Each one has failed
 a build that scored in single digits.
 
 A whole section of the detector exists for the opposite of slop. Strip out every listed default and
@@ -153,17 +184,22 @@ decision when the brief asks for it and something else on the page carries the w
 
 ## Install
 
-```bash
-# personal skills directory
-git clone https://github.com/abhishekdh/ad-design-engine.git \
-  ~/.claude/skills/ad-design-engine
+Claude Code, as a plugin:
 
-# or per-project
-git clone https://github.com/abhishekdh/ad-design-engine.git \
-  .claude/skills/ad-design-engine
+```
+/plugin marketplace add abhishekdh/ad-design-engine
+/plugin install ad-design-engine@ad-design-engine
 ```
 
-The skill is plain markdown. No build step, no dependencies, no scripts.
+Any agent, from a clone:
+
+```bash
+git clone https://github.com/abhishekdh/ad-design-engine.git
+ln -s "$PWD/ad-design-engine/skills/ad-design-engine" ~/.claude/skills/ad-design-engine
+```
+
+Swap `~/.claude/skills` for `~/.codex/skills`, `~/.cursor/skills`, `~/.copilot/skills` or
+`~/.agents/skills`. The skill is plain Markdown; full notes in [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Use
 
@@ -179,23 +215,59 @@ Expect a one-line reading of the brief, then a direction, then a **stop**.
 
 ---
 
+## The scorer, outside the agent
+
+The mechanical half of the detector runs as a CLI against any HTML file or URL:
+
+```bash
+cd tools/slop-score && npm install
+npx slop-score path/to/index.html --shots ./shots
+```
+
+```
+Slop score: 12 / 100  (Authored)  [mechanical checks only]
+Rendered: yes, 1440 and 320
+Hits:
+  K5   5  thead > tr > th:nth-of-type(3)  contrast 4.25:1 at 16px, needs 4.5:1
+  K2   4  header.site-header > a.wordmark  target 87x21 at 1440, under 24x24
+  A11  3  first screen 1440x900  92% of pixels match the background
+```
+
+It checks the signatures a machine can check (dashes, focus removal, fluid type without `rem`,
+`transition: all`, `scale(0)` entrances, contrast, target sizes, overflow at 320, an empty first
+screen) and lists every signature it cannot, because those need eyes on the screenshot. It exits 2 on
+a Generated or Template band, so it can gate CI. Details in
+[tools/slop-score/README.md](tools/slop-score/README.md).
+
+Note what the example shows: 12 is "Authored", and that page was a wireframe. The number is a floor.
+The skill's first-screen check is what caught it.
+
+---
+
+## Evidence
+
+- [evals/](evals/README.md): five briefs, a protocol for baseline-versus-skill runs, and
+  [results](evals/results.md) recorded only from builds that were actually generated.
+
+---
+
 ## What is inside
 
-`SKILL.md` (~350 lines) carries the procedure. Everything else loads only when the phase needs it -
+`skills/ad-design-engine/SKILL.md` (~370 lines) carries the procedure. Everything else loads only when the phase needs it -
 progressive disclosure, so a simple task costs a fraction of the full corpus.
 
 | File | Phase | What it decides |
 | --- | --- | --- |
-| `references/color.md` | 1, 2 | OKLCH authoring · three token layers · state derivation via `color-mix` · `light-dark()` · **banned palette clusters, by hex** |
-| `references/type.md` | 1, 2 | 9 classifications, not named faces · structural pairing · ratio scales via `pow()` · **the fluid-type accessibility trap** |
-| `references/layout.md` | 1, 3 | spacing as meaning · container queries · `subgrid` · hero hard limits · section variety budget |
-| `references/motion.md` | 1, 3 | motion must be motivated · durations · scroll-driven animation · view transitions · `@starting-style` |
-| `references/platform.md` | 3 | `@layer` · `@scope` · `:has()` · popover · **anchor positioning** · CSS-first framework theming · perf floor |
-| `references/a11y.md` | 1, 4 | WCAG 2.2 AA numbers · 24×24 targets · focus at 2px/3:1 · 200% resize · the 17-line pass/fail checklist |
-| `references/anti-slop.md` | 1, 4 | 73 scored signatures · four bands · three direction faults · the four questions |
-| `references/product-mode.md` | 1, 3 | density→pixels table · tables · forms · required state set · state-management ladder |
-| `references/marketing-mode.md` | 1, 3 | 7 hero paradigms · variety budget · imagery priority · copy discipline |
-| `references/aesthetics.md` | 1 | 8 aesthetic families defined by **mechanics**, so a look can be rebuilt rather than copied |
+| `skills/ad-design-engine/references/color.md` | 1, 2 | OKLCH authoring · three token layers · state derivation via `color-mix` · `light-dark()` · **banned palette clusters, by hex** |
+| `skills/ad-design-engine/references/type.md` | 1, 2 | 9 classifications, not named faces · structural pairing · ratio scales via `pow()` · **the fluid-type accessibility trap** |
+| `skills/ad-design-engine/references/layout.md` | 1, 3 | spacing as meaning · container queries · `subgrid` · hero hard limits · section variety budget |
+| `skills/ad-design-engine/references/motion.md` | 1, 3 | motion must be motivated · durations · scroll-driven animation · view transitions · `@starting-style` |
+| `skills/ad-design-engine/references/platform.md` | 3 | `@layer` · `@scope` · `:has()` · popover · **anchor positioning** · CSS-first framework theming · perf floor |
+| `skills/ad-design-engine/references/a11y.md` | 1, 4 | WCAG 2.2 AA numbers · 24×24 targets · focus at 2px/3:1 · 200% resize · the 17-line pass/fail checklist |
+| `skills/ad-design-engine/references/anti-slop.md` | 1, 4 | 84 scored signatures · four bands · four direction faults · the four questions |
+| `skills/ad-design-engine/references/product-mode.md` | 1, 3 | density→pixels table · tables · forms · required state set · state-management ladder |
+| `skills/ad-design-engine/references/marketing-mode.md` | 1, 3 | 7 hero paradigms · variety budget · imagery priority · copy discipline |
+| `skills/ad-design-engine/references/aesthetics.md` | 1 | 8 aesthetic families defined by **mechanics**, so a look can be rebuilt rather than copied |
 
 ---
 
@@ -232,16 +304,18 @@ Not the interesting-sounding ones. The ones that fire.
 
 Stated plainly, because a tool that overstates its scope gets trusted in the wrong places.
 
-- **No scripts, no linters, no CI.** The detector is a procedure an agent runs, not a binary. A real
-  static analyzer for these signatures is a separate project.
+- **The CLI checks a subset.** About a quarter of the signatures are mechanical and live in
+  `tools/slop-score`. The rest, including all four direction faults, need an agent or a person looking
+  at the rendered page. The CLI says which ones it skipped every time it runs.
 - **No design-file integration.** No importing from or exporting to design tools.
-- **No interchange-format emission.** `DESIGN.md` is markdown for humans and agents, not a
-  machine-readable token file.
+- **No token generator.** `DESIGN.md` is Markdown for humans and agents. `color.md` shows how to
+  export the palette in the 2025.10 design-token interchange format, but nothing emits it for you.
 - **No framework adapters.** The platform guidance is standard CSS plus one framework-generation note.
   It does not generate components for a specific stack.
 - **No slash commands.** One skill, invoked by description match or by name.
-- **It cannot see.** Every visual judgement is derived from the described direction and the code. It
-  narrows the space of bad output; it does not replace looking at the result.
+- **It sees through screenshots only.** Phase 4 renders the build at 1440 and 320 and scores from the
+  images, but judgement still comes from an agent reading a screenshot. It narrows the space of bad
+  output; it does not replace a person looking at the result.
 
 ---
 
@@ -260,7 +334,7 @@ Three defects in existing design guidance drove the architecture:
 
 <div align="center">
 
-**MIT** · see [`LICENSE`](LICENSE)
+**MIT** · see [`LICENSE`](LICENSE) · [CHANGELOG](CHANGELOG.md) · [CONTRIBUTING](CONTRIBUTING.md)
 
 *A design is finished when taking anything else away would break it.*
 

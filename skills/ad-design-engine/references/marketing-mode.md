@@ -68,7 +68,7 @@ Paradigms, so the hero is a choice rather than a default:
 
 | Paradigm | Structure | Fits |
 | --- | --- | --- |
-| Typographic statement | headline dominates, no imagery, extreme scale | strong copy, opinionated products |
+| Typographic statement | headline dominates, no imagery, extreme scale. The type has to fill the screen: a headline occupying a third of the width with the rest empty is not this paradigm, it is a missing hero | strong copy, opinionated products |
 | Split | copy one side, single visual the other | a product with something to show |
 | Full-bleed visual | image or video behind, minimal overlay text | photography-led, physical products |
 | Product-forward | the interface itself is the visual, cropped and oversized | tools where the UI is the argument |
@@ -78,6 +78,12 @@ Paradigms, so the hero is a choice rather than a default:
 
 Pick against the subject. The default two-column split with a floating browser mockup is the single
 most common hero in generated output.
+
+**The bold moment starts in the first screen.** If the page's one memorable element is a scroll
+sequence further down, the first screen still shows a piece of it: the object it will animate, the
+line it will draw, the first frame. A bold moment that a visitor has to scroll to discover is a bold
+moment most visitors never see. Sketch the first 1440x900 screen in the phase 1 plan and mark where it
+sits.
 
 ---
 
@@ -121,8 +127,25 @@ Never: a floating browser window containing a generic dashboard, unless it is a 
 real thing.
 
 Texture, used deliberately, is one of the cheapest ways a page stops looking flat and generated: film
-grain, paper fiber, halftone, subtle noise. As one deliberate layer, at low opacity, `position: fixed;
-inset: 0; pointer-events: none;`. Never on top of body text.
+grain, paper fiber, halftone, subtle noise. One deliberate layer, at low opacity, never on top of body
+text.
+
+**Put the texture in the background, not over the page.** A fixed full-viewport overlay with a blend
+mode makes the browser repaint everything under it on every scroll frame, and it is the first thing a
+mid-range phone stutters on. Tile a small noise image under the surface color instead. The alpha lives
+in the last row of the color matrix (`.1` below).
+
+```css
+body {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--color-surface);
+}
+```
+
+A fixed overlay is justified only when the texture must sit above images too. Then it is
+`position: fixed; inset: 0; pointer-events: none;` with no `mix-blend-mode`, and it takes the top
+z-index layer.
 
 ---
 
@@ -142,6 +165,14 @@ Copy is design. Ninety percent of "this looks generic" is the words.
 - No invented metrics, fake logos, or placeholder testimonials presented as real. Use an obvious
   placeholder or omit the section.
 - Match the register to the audience. Developer audiences read marketing register as evasion.
+- Every sentence has a subject that acts. "Disputes are filed" hides who files them; "We file the
+  disputes" is a promise. Subjectless passives read as a template being filled in.
+- No one-line closers that restate the paragraph ("That's the difference."), and no staged openers
+  ("Here's the thing:"). End the paragraph on its last fact.
+- Each claim names its proof where it can: the document, the measurement, the rule. "Checked against
+  the fuel table in your contract" says more than "accurate fuel checks".
+- A missing fact stays a visible placeholder (`[n]%`) until the client supplies it. A plausible
+  invented number is worse than an obvious gap, because nobody goes looking for it.
 
 ---
 
