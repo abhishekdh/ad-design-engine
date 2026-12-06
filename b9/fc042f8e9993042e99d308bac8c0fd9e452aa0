@@ -1,0 +1,119 @@
+.github/ISSUE_TEMPLATE/missed-default.yml
+  s_389dfafe0ad4b8::t_0d0ed3fc266eb0 1-19
+README.md
+  s_389dfafe0ad4b8::t_bfd176579a8ba0 166,168-175
+  s_389dfafe0ad4b8::t_997b3e5b981ba2 38,224
+  s_389dfafe0ad4b8::t_141342f0aa35d6 141
+  s_389dfafe0ad4b8::t_ed2a86a831430f 12
+  s_389dfafe0ad4b8::t_fc9a1214ee5234 18
+  s_389dfafe0ad4b8::t_77b200115b37cd 17,20-27,31-37,40-47,187-192,194-198,201-202,218-223,225-253,256,261-270,307-309,311-312,316-318,337
+  s_389dfafe0ad4b8::t_5cc86e6e04c54c 53
+  s_389dfafe0ad4b8::t_2830298879fd3c 19,39
+.github/workflows/ci.yml
+  s_389dfafe0ad4b8::t_0d0ed3fc266eb0 1-22
+tools/check-repo.mjs
+  s_389dfafe0ad4b8::t_2f062cf7027f01 1-59
+AGENTS.md
+  s_389dfafe0ad4b8::t_0d0ed3fc266eb0 1-24
+evals/score-all.mjs
+  s_389dfafe0ad4b8::t_f898be89f1e41d 1-36
+CONTRIBUTING.md
+  s_389dfafe0ad4b8::t_0d0ed3fc266eb0 1-36
+tools/slop-score/package.json
+  s_389dfafe0ad4b8::t_8406fc5d894f2f 1-11
+.github/ISSUE_TEMPLATE/false-positive.yml
+  s_389dfafe0ad4b8::t_0d0ed3fc266eb0 1-16
+tools/slop-score/lib/catalog.js
+  s_389dfafe0ad4b8::t_0551de309a828e 1-56
+tools/slop-score/test/fixtures/clean.css
+  s_389dfafe0ad4b8::t_ebfac8d6a1d739 1-11
+tools/slop-score/test/fixtures/clean.html
+  s_389dfafe0ad4b8::t_ebfac8d6a1d739 1-11,13-22
+  s_389dfafe0ad4b8::t_6e793d1e958ebe 12
+evals/briefs/04-ops-dashboard.md
+  s_389dfafe0ad4b8::t_f898be89f1e41d 1-2
+evals/README.md
+  s_389dfafe0ad4b8::t_f898be89f1e41d 1-31
+evals/briefs/01-fiber-availability.md
+  s_389dfafe0ad4b8::t_f898be89f1e41d 1-2
+tools/slop-score/test/fixtures/sloppy.css
+  s_389dfafe0ad4b8::t_ebfac8d6a1d739 1-12
+.claude-plugin/plugin.json
+  s_389dfafe0ad4b8::t_c1c9479cba9576 1-10
+tools/slop-score/test/fixtures/sloppy.html
+  s_389dfafe0ad4b8::t_ebfac8d6a1d739 1-24,28-29
+  s_389dfafe0ad4b8::t_30ebfa9099ea7a 25-27
+.github/ISSUE_TEMPLATE/config.yml
+  s_389dfafe0ad4b8::t_0d0ed3fc266eb0 1
+evals/briefs/02-freight-audit.md
+  s_389dfafe0ad4b8::t_f898be89f1e41d 1-2
+tools/slop-score/test/render.test.js
+  s_389dfafe0ad4b8::t_6e793d1e958ebe 1-20
+tools/slop-score/test/static.test.js
+  s_389dfafe0ad4b8::t_30ebfa9099ea7a 29
+  s_389dfafe0ad4b8::t_6e793d1e958ebe 1-28,30-46
+tools/slop-score/README.md
+  s_389dfafe0ad4b8::t_bcdad9dd87b06e 1-112
+tools/slop-score/.gitignore
+  s_389dfafe0ad4b8::t_8406fc5d894f2f 1
+tools/slop-score/bin/slop-score.js
+  s_389dfafe0ad4b8::t_8f061386f71bb9 1-54
+tools/slop-score/lib/render.js
+  s_389dfafe0ad4b8::t_fb070938bc3f59 2-53,57-125,146-162,164,170-181,183-187,189-200,203-210
+  s_389dfafe0ad4b8::t_3ef5b1cf2ee47c 1,188
+  s_389dfafe0ad4b8::t_96705057547139 54-56
+  s_389dfafe0ad4b8::t_9a01d61e31f422 126-145,163,165-169,182,201-202
+CHANGELOG.md
+  s_389dfafe0ad4b8::t_ed2a86a831430f 1-86
+.github/PULL_REQUEST_TEMPLATE.md
+  s_389dfafe0ad4b8::t_0d0ed3fc266eb0 1-12
+docs/INSTALL.md
+  s_389dfafe0ad4b8::t_0d0ed3fc266eb0 1-66
+evals/results.md
+  s_389dfafe0ad4b8::t_143906679564d2 1-23
+evals/briefs/03-bakery.md
+  s_389dfafe0ad4b8::t_f898be89f1e41d 1
+tools/slop-score/lib/static.js
+  s_389dfafe0ad4b8::t_f3a23749c63099 1-106,108-145,147-191
+  s_389dfafe0ad4b8::t_27809c54b7f31d 107,146
+.gitignore
+  s_389dfafe0ad4b8::t_997b3e5b981ba2 5
+evals/briefs/05-settings.md
+  s_389dfafe0ad4b8::t_f898be89f1e41d 1-2
+.claude-plugin/marketplace.json
+  s_389dfafe0ad4b8::t_c1c9479cba9576 1-19
+skills/ad-design-engine/SKILL.md
+  s_389dfafe0ad4b8::t_9e7aefe8bf6a9e 11,236,252-266,273-274,284-286,361-363
+skills/ad-design-engine/references/anti-slop.md
+  s_389dfafe0ad4b8::t_7a8a7ba460b459 32-33,141-148,192-200
+skills/ad-design-engine/references/color.md
+  s_389dfafe0ad4b8::t_14690c682fe43d 152-159,242-245,278-297
+skills/ad-design-engine/references/marketing-mode.md
+  s_389dfafe0ad4b8::t_a7573adb6e0d06 71,82-87,130-148,168-175
+skills/ad-design-engine/references/motion.md
+  s_389dfafe0ad4b8::t_f2db723996a828 58,60,67-73,77-80,84-94,101-225,242-244,246-255,258-259,265-270,341-342,363,367-369,412-413
+skills/ad-design-engine/references/platform.md
+  s_389dfafe0ad4b8::t_af2bf46eb3c5d8 159-186,197-216,219-314,417-419
+tools/slop-score/package-lock.json
+  s_389dfafe0ad4b8::t_8e56df70246575 1-49
+skills/ad-design-engine/references/layout.md
+  s_389dfafe0ad4b8::t_cc5710c48bca60 134-157,303,306-308
+skills/ad-design-engine/references/type.md
+  s_389dfafe0ad4b8::t_77794742984b0d 264,269-290
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b9fc042f8e9993042e99d308bac8c0fd9e452aa0",
+  "prompts": {},
+  "sessions": {
+    "s_389dfafe0ad4b8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4204c155-8205-4b54-a25d-c1f4cdb724c0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "abhishek <abhishek.dhoundiyal@telekom-digital.com>"
+    }
+  }
+}
